@@ -1,0 +1,44 @@
+.photo-card {
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.photo-card:active {
+  transform: scale(0.98);
+}
+
+.photo-image {
+  width: 100%;
+  height: 400rpx;
+  object-fit: cover;
+}
+
+.photo-title {
+  font-size: 32rpx;
+  margin-bottom: 10rpx;
+}
+
+.photo-desc {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.photo-meta {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.photo-location:before {
+  content: "📍";
+  margin-right: 4rpx;
+}
+
+.photo-date:before {
+  content: "📅";
+  margin-right: 4rpx;
+} 

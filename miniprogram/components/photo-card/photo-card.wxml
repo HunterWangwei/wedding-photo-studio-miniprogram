@@ -1,0 +1,14 @@
+<view class="photo-card card" bindtap="onTap">
+  <image class="photo-image" src="{{photo.coverImage}}" mode="aspectFill" catch:tap="previewImage"></image>
+  <view class="photo-info padding">
+    <view class="photo-title text-bold">{{photo.title}}</view>
+    <view class="photo-desc">{{photo.description}}</view>
+    <view class="photo-meta flex-row" style="justify-content: space-between;">
+      <view class="photo-location">{{photo.location}}</view>
+      <view class="photo-date">{{photo.date}}</view>
+    </view>
+    <view class="photo-tags margin-top" wx:if="{{showTags}}">
+      <text class="tag" wx:for="{{photo.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+</view> 

@@ -1,0 +1,45 @@
+<view class="pkg-page">
+  <view class="pkg-head">
+    <view class="sec-eyebrow">TRANSPARENT PRICING</view>
+    <view class="sec-title">明码标价 · 拒绝隐形消费</view>
+  </view>
+
+  <scroll-view class="pills-bar" scroll-x="true">
+    <view class="pills-row">
+      <view wx:for="{{categories}}" wx:key="*this" class="pill {{activeCategory === item ? 'active' : ''}}" bindtap="selectCategory" data-cat="{{item}}">{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="pkg-list" wx:if="{{filteredPackages.length > 0}}">
+    <view class="card pkg-card" wx:for="{{filteredPackages}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="pkg-cover-wrap">
+        <image class="pkg-cover" src="{{item.coverImage}}" mode="aspectFill"></image>
+        <view class="pkg-badge" wx:if="{{item.badge}}">{{item.badge}}</view>
+      </view>
+      <view class="pkg-body">
+        <view class="flex-between" style="align-items:flex-start;">
+          <view class="pkg-name">{{item.name}}</view>
+          <view class="pkg-price-box">
+            <text class="price-text">¥{{item.price}}</text>
+            <text class="pkg-unit">/{{item.unit}}</text>
+            <view class="price-orig" wx:if="{{item.originalPrice > item.price}}">原价 ¥{{item.originalPrice}}</view>
+          </view>
+        </view>
+        <view class="pkg-chips">
+          <text class="gold-chip">{{item.teamConfig}}</text>
+          <text class="gold-chip">{{item.duration}}</text>
+        </view>
+        <view class="pkg-summary">{{item.summary}}</view>
+        <view class="deliv-item" wx:for="{{item.deliverables}}" wx:for-item="d" wx:key="*this" wx:if="{{index < 3}}">
+          <text class="deliv-ok">✓</text>
+          <text>{{d}}</text>
+        </view>
+        <view class="pkg-foot flex-between">
+          <text>含 {{item.deliverables.length}} 项交付 + {{item.gifts.length}} 项礼遇</text>
+          <text>查看完整详情与流程 ›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="empty-box" wx:else>暂无套系报价</view>
+</view>

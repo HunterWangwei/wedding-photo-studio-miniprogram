@@ -1,0 +1,35 @@
+<view class="works-page">
+  <view class="search-wrap">
+    <view class="search-box">
+      <input class="search-input" placeholder="搜索酒店名称、风格、摄影师..." value="{{keyword}}" bindinput="onKeywordInput" />
+    </view>
+  </view>
+
+  <scroll-view class="pills-bar" scroll-x="true">
+    <view class="pills-row">
+      <view wx:for="{{categories}}" wx:key="*this" class="pill {{activeCategory === item ? 'active' : ''}}" bindtap="selectCategory" data-cat="{{item}}">{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <scroll-view class="pills-bar" scroll-x="true" wx:if="{{styles.length > 1}}">
+    <view class="pills-row">
+      <view wx:for="{{styles}}" wx:key="*this" class="pill-sm {{activeStyle === item ? 'active' : ''}}" bindtap="selectStyle" data-style="{{item}}">{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="works-list" wx:if="{{filteredWorks.length > 0}}">
+    <view class="card work-card" wx:for="{{filteredWorks}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="work-img-wrap">
+        <image class="work-img" src="{{item.coverImage}}" mode="aspectFill"></image>
+        <view class="dark-chip work-real" wx:if="{{item.isRealClient}}">真实客片</view>
+        <view class="work-cnt">{{item.images.length}} 张 · {{item.views}} 浏览</view>
+      </view>
+      <view class="work-body">
+        <view class="work-title">{{item.title}}</view>
+        <view class="work-meta">📍 {{item.venue || item.location}} · 📷 {{item.photographer || '团队主拍'}}</view>
+        <view class="work-desc">{{item.description}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="empty-box" wx:else>暂无符合条件的客片，试试切换筛选条件</view>
+</view>

@@ -1,0 +1,129 @@
+.pd-page {
+  padding-bottom: 160rpx;
+}
+
+.pd-hero {
+  width: 100%;
+  height: 420rpx;
+  display: block;
+}
+
+.pd-body {
+  padding: 28rpx;
+}
+
+.pd-title {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  font-size: 38rpx;
+  font-weight: 600;
+  margin-top: 12rpx;
+}
+
+.pd-summary {
+  font-size: 26rpx;
+  color: #5c564f;
+  margin: 12rpx 0 24rpx;
+}
+
+.pd-meta {
+  display: flex;
+  padding: 22rpx;
+}
+
+.pd-meta-item {
+  flex: 1;
+}
+
+.meta-k {
+  font-size: 22rpx;
+  color: #938b82;
+}
+
+.meta-v {
+  font-size: 25rpx;
+  font-weight: 500;
+  margin-top: 6rpx;
+}
+
+.pd-box, .pd-gift-box {
+  padding: 26rpx;
+}
+
+.pd-gift-box {
+  background-color: #f5ede3;
+  border-color: #e6d6c1;
+}
+
+.pd-box-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.pd-li {
+  display: flex;
+  font-size: 25rpx;
+  color: #5c564f;
+  margin-bottom: 10rpx;
+}
+
+.pd-check {
+  color: #b58e63;
+  font-weight: 700;
+  margin-right: 12rpx;
+}
+
+.tl-item {
+  display: flex;
+  padding: 22rpx;
+  margin-bottom: 18rpx;
+}
+
+.tl-num {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #b58e63;
+  width: 56rpx;
+  flex-shrink: 0;
+}
+
+.tl-title {
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.tl-desc {
+  font-size: 23rpx;
+  color: #5c564f;
+  margin-top: 4rpx;
+}
+
+.faq-card {
+  margin-bottom: 16rpx;
+}
+
+.faq-q {
+  padding: 24rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.faq-a {
+  padding: 0 24rpx 24rpx;
+  font-size: 24rpx;
+  color: #5c564f;
+  line-height: 1.7;
+}
+
+.sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1rpx solid #ede8e0;
+  padding: 18rpx 28rpx 32rpx;
+  display: flex;
+  align-items: center;
+}

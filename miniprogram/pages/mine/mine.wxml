@@ -1,0 +1,172 @@
+<view class="mine-page">
+  <view class="mine-hero">
+    <view class="mine-avatar">
+      <image wx:if="{{customer && customer.avatar}}" class="mine-avatar-img" src="{{customer.avatar}}" mode="aspectFill"></image>
+      <text wx:else>{{customer ? '客' : '♡'}}</text>
+    </view>
+    <view class="mine-meta">
+      <view class="mine-name">{{customer ? customer.nickname : '未登录 · 游客模式'}}</view>
+      <view wx:if="{{customer}}" class="mine-badge {{customer.authStatus === 'authorized' ? 'ok' : ''}}">
+        {{customer.authStatus === 'authorized' ? '✓ 已授权微信信息' : '仅登录 · 未授权资料'}}
+      </view>
+      <view wx:else class="mine-sub">登录后可自动填写预约信息并查看档期进度</view>
+    </view>
+  </view>
+
+  <view class="page-pad">
+    <block wx:if="{{!customer}}">
+      <view class="card mine-card">
+        <view class="card-title">微信快捷登录（自愿选择）</view>
+        <view class="card-desc">
+          您可以授权微信头像、昵称及手机号，预约查档时将自动<text class="bold-ink">填充表单</text>并同步预约进度；也可以<text class="bold-ink">暂不登录</text>，完全不影响正常浏览客片与提交预约。
+        </view>
+        <view class="btn-wx-green" bindtap="openAuthSheet">微信一键登录</view>
+        <view class="btn-skip" bindtap="goBooking">暂不登录，直接以游客身份预约档期 ›</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="card mine-card">
+        <view class="flex-between" style="margin-bottom:16rpx;">
+          <view class="card-title" style="margin-bottom:0;">我的个人资料</view>
+          <view class="muted-id">客户ID #{{customer.id}}</view>
+        </view>
+        <view class="info-row flex-between">
+          <text class="info-k">微信昵称</text>
+          <text class="info-v">{{customer.nickname}}</text>
+        </view>
+        <view class="info-row flex-between">
+          <text class="info-k">手机号码</text>
+          <text class="info-v">{{customer.phone || '未填写'}}</text>
+        </view>
+        <view class="info-row flex-between">
+          <text class="info-k">所在地区</text>
+          <text class="info-v">{{customer.city || '未填写'}}</text>
+        </view>
+        <view class="action-row">
+          <view class="btn-outline-gold" style="flex:1;" bindtap="openEditSheet">{{customer.authStatus === 'authorized' ? '编辑资料' : '补充授权资料'}}</view>
+          <view class="btn-logout" bindtap="logout">退出登录</view>
+        </view>
+      </view>
+
+      <view class="card mine-card">
+        <view class="flex-between" style="margin-bottom:18rpx;">
+          <view class="card-title" style="margin-bottom:0;">我的预约记录 ({{bookings.length}})</view>
+          <view class="mini-gold-btn" bindtap="goBooking">+ 预约档期</view>
+        </view>
+
+        <view wx:if="{{bookings.length === 0}}" class="empty-tip">
+          您还没有提交过档期预约，去预约页将自动填入您的已存信息。
+        </view>
+
+        <view wx:for="{{bookings}}" wx:key="id" class="bk-item">
+          <view class="flex-between" style="margin-bottom:10rpx;">
+            <text class="bk-service">{{item.serviceType || '婚礼跟拍'}}</text>
+            <text class="st-pill {{item.statusMeta.cls}}">{{item.statusMeta.label}}</text>
+          </view>
+          <view class="bk-line">称呼：{{item.name}} {{item.phone ? '· ' + item.phone : ''}}</view>
+          <view class="bk-line" wx:if="{{item.weddingDate}}">预计婚期：{{item.weddingDate}}</view>
+          <view class="bk-line" wx:if="{{item.packageName}}">意向套系：{{item.packageName}}</view>
+          <view class="bk-line" wx:if="{{item.venue}}">婚礼场地：{{item.venue}}</view>
+          <view class="bk-line" wx:if="{{item.assigneeName}}">专属跟进顾问：{{item.assigneeName}}</view>
+          <view class="bk-remark" wx:if="{{item.clientMessage || item.adminRemark}}">进度反馈：{{item.clientMessage || item.adminRemark}}</view>
+        </view>
+      </view>
+    </block>
+
+    <view class="card mine-card">
+      <view class="card-title">工作室顾问直连</view>
+      <view class="info-row flex-between" wx:if="{{about.wechat}}" bindtap="copyContact" data-text="{{about.wechat}}">
+        <text class="info-k">预约微信</text>
+        <view class="info-v">
+          <text class="c-strong">{{about.wechat}}</text>
+          <text class="c-copy">复制</text>
+        </view>
+      </view>
+      <view class="info-row flex-between" wx:if="{{about.phone}}" bindtap="copyContact" data-text="{{about.phone}}">
+        <text class="info-k">咨询电话</text>
+        <view class="info-v">
+          <text>{{about.phone}}</text>
+          <text class="c-copy">复制</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 微信授权登录弹窗 -->
+  <view class="sheet-mask" wx:if="{{showAuthSheet}}" bindtap="closeAuthSheet">
+    <view class="sheet-box" catchtap="noop">
+      <form bindsubmit="onAuthFormSubmit">
+        <view class="sheet-title">申请获取以下微信信息（可选）</view>
+        <view class="sheet-sub">用于预约档期时自动填充表单及同步您的预约进度</view>
+
+        <view class="avatar-row">
+          <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAuthAvatar">
+            <image wx:if="{{authForm.avatar}}" class="avatar-preview" src="{{authForm.avatar}}" mode="aspectFill"></image>
+            <text wx:else class="avatar-placeholder">微信头像</text>
+          </button>
+          <view class="nick-col">
+            <view class="f-label">微信昵称</view>
+            <input class="f-input" type="nickname" name="nickname" placeholder="点击填入当前微信昵称" bindinput="onAuthNickname" bindchange="onAuthNickname" bindblur="onAuthNickname" />
+          </view>
+        </view>
+
+        <view class="f-item">
+          <view class="f-label">手机号（支持微信一键获取）</view>
+          <view class="phone-row">
+            <input class="f-input phone-input" type="number" name="phone" placeholder="一键获取或手动输入" value="{{authForm.phone}}" bindinput="onAuthInput" data-field="phone" />
+            <button class="wx-phone-btn" open-type="getPhoneNumber" bindgetphonenumber="onGetAuthPhoneNumber">微信获取</button>
+          </view>
+        </view>
+        <view class="f-item">
+          <view class="f-label">所在地区（选填）</view>
+          <picker mode="region" bindchange="onAuthRegionChange">
+            <view class="f-input f-picker {{authForm.city ? '' : 'f-placeholder'}}">{{authForm.city || '点击选择省 / 市 / 区县'}}</view>
+          </picker>
+        </view>
+        <view class="privacy-note">说明：头像、昵称、手机号支持从微信一键获取，所在地区支持快速点选。</view>
+
+        <button class="btn-wx-green sheet-submit-btn" form-type="submit">{{submitting ? '登录中...' : '允许并登录'}}</button>
+        <view class="btn-minimal" bindtap="skipLogin">拒绝 / 暂不登录</view>
+      </form>
+    </view>
+  </view>
+
+  <!-- 编辑个人资料弹窗 -->
+  <view class="sheet-mask" wx:if="{{showEditSheet}}" bindtap="closeEditSheet">
+    <view class="sheet-box" catchtap="noop">
+      <form bindsubmit="onEditFormSubmit">
+        <view class="sheet-title">编辑个人资料</view>
+        <view class="sheet-sub">保存后将用于预约页自动填充，并同步至客户档案</view>
+
+        <view class="avatar-row">
+          <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseEditAvatar">
+            <image wx:if="{{editForm.avatar}}" class="avatar-preview" src="{{editForm.avatar}}" mode="aspectFill"></image>
+            <text wx:else class="avatar-placeholder">微信头像</text>
+          </button>
+          <view class="nick-col">
+            <view class="f-label">微信昵称</view>
+            <input class="f-input" type="nickname" name="nickname" placeholder="点击填入当前微信昵称" value="{{editInitNickname}}" bindinput="onEditNickname" bindchange="onEditNickname" bindblur="onEditNickname" />
+          </view>
+        </view>
+
+        <view class="f-item">
+          <view class="f-label">手机号码（支持微信一键获取）</view>
+          <view class="phone-row">
+            <input class="f-input phone-input" type="number" name="phone" placeholder="一键获取或手动输入" value="{{editForm.phone}}" bindinput="onEditInput" data-field="phone" />
+            <button class="wx-phone-btn" open-type="getPhoneNumber" bindgetphonenumber="onGetEditPhoneNumber">微信获取</button>
+          </view>
+        </view>
+        <view class="f-item">
+          <view class="f-label">所在地区（选填）</view>
+          <picker mode="region" bindchange="onEditRegionChange">
+            <view class="f-input f-picker {{editForm.city ? '' : 'f-placeholder'}}">{{editForm.city || '点击选择省 / 市 / 区县'}}</view>
+          </picker>
+        </view>
+
+        <button class="btn-ink sheet-submit-btn" form-type="submit">{{submitting ? '保存中...' : '保存资料'}}</button>
+        <view class="btn-skip" bindtap="closeEditSheet">取消</view>
+      </form>
+    </view>
+  </view>
+</view>

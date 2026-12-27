@@ -1,0 +1,244 @@
+.bk-page {
+  padding-bottom: 48rpx;
+}
+
+.bk-banner {
+  background: linear-gradient(135deg, #25221e 0%, #3c3229 100%);
+  color: #f7eee3;
+  padding: 40rpx 32rpx 46rpx;
+}
+
+.bk-eyebrow {
+  font-size: 20rpx;
+  letter-spacing: 4rpx;
+  color: #d6b186;
+}
+
+.bk-title {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  font-size: 40rpx;
+  font-weight: 600;
+  margin-top: 8rpx;
+}
+
+.bk-sub {
+  font-size: 23rpx;
+  color: rgba(247, 238, 227, 0.78);
+  margin-top: 8rpx;
+}
+
+.bk-card {
+  margin: -22rpx 28rpx 24rpx;
+  padding: 30rpx 26rpx;
+}
+
+.prefill-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  background: #fbf5ec;
+  border: 1rpx solid #e6d5bd;
+  border-radius: 14rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 22rpx;
+}
+
+.prefill-text {
+  flex: 1;
+  font-size: 22rpx;
+  color: #5c564f;
+  line-height: 1.5;
+}
+
+.prefill-action {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  color: #946f46;
+  background: #ffffff;
+  border: 1rpx solid #b58e63;
+  border-radius: 999rpx;
+  padding: 6rpx 18rpx;
+}
+
+.bk-done {
+  text-align: center;
+  padding: 20rpx 10rpx;
+}
+
+.bk-ok {
+  width: 92rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+  border-radius: 50%;
+  background: #e8f7f0;
+  color: #1f845a;
+  font-size: 42rpx;
+  margin: 0 auto 16rpx;
+}
+
+.bk-done-title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.bk-done-sub {
+  font-size: 24rpx;
+  color: #5c564f;
+  margin-top: 10rpx;
+}
+
+.f-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.f-half {
+  width: 48%;
+}
+
+.f-item {
+  margin-bottom: 20rpx;
+}
+
+.f-label {
+  font-size: 23rpx;
+  color: #5c564f;
+  margin-bottom: 8rpx;
+}
+
+.f-input {
+  background: #fcfbf9;
+  border: 1rpx solid #e2dcd2;
+  border-radius: 14rpx;
+  padding: 16rpx 20rpx;
+  font-size: 26rpx;
+}
+
+.f-textarea {
+  width: 100%;
+  height: 120rpx;
+  background: #fcfbf9;
+  border: 1rpx solid #e2dcd2;
+  border-radius: 14rpx;
+  padding: 16rpx 20rpx;
+  font-size: 26rpx;
+  box-sizing: border-box;
+}
+
+.sec {
+  padding: 24rpx 28rpx 8rpx;
+}
+
+.team-scroll {
+  white-space: nowrap;
+}
+
+.team-rail {
+  display: inline-flex;
+}
+
+.team-card {
+  width: 440rpx;
+  padding: 24rpx;
+  margin-right: 20rpx;
+  white-space: normal;
+}
+
+.team-avatar {
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.team-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.team-role {
+  font-size: 21rpx;
+  color: #946f46;
+}
+
+.team-exp {
+  font-size: 21rpx;
+  color: #938b82;
+  margin-bottom: 8rpx;
+}
+
+.team-bio {
+  font-size: 23rpx;
+  color: #5c564f;
+  line-height: 1.65;
+}
+
+.team-tags {
+  margin-top: 14rpx;
+}
+
+.team-chip {
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+  margin-right: 10rpx;
+  margin-bottom: 6rpx;
+}
+
+.studio-card {
+  padding: 26rpx;
+}
+
+.studio-text {
+  font-size: 25rpx;
+  color: #5c564f;
+  line-height: 1.75;
+  margin-bottom: 20rpx;
+}
+
+.studio-quote {
+  border-left: 6rpx solid #b58e63;
+  padding: 16rpx 20rpx;
+  background: #faf8f5;
+  font-size: 24rpx;
+  color: #5c564f;
+  margin-bottom: 20rpx;
+}
+
+.c-row {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f4f0ea;
+  font-size: 25rpx;
+}
+
+.c-row:last-child {
+  border-bottom: none;
+}
+
+.c-k {
+  color: #938b82;
+}
+
+.c-v {
+  color: #1f1d1b;
+  max-width: 460rpx;
+  text-align: right;
+}
+
+.c-strong {
+  font-weight: 600;
+  color: #1f1d1b;
+}
+
+.c-copy {
+  font-size: 22rpx;
+  color: #946f46;
+  margin-left: 12rpx;
+}
+
+.bk-footer {
+  text-align: center;
+  font-size: 22rpx;
+  color: #938b82;
+  margin-top: 24rpx;
+}

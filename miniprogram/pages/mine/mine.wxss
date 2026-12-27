@@ -1,0 +1,389 @@
+.mine-page {
+  min-height: 100vh;
+}
+
+.mine-hero {
+  background: linear-gradient(135deg, #24211e 0%, #3b3128 100%);
+  color: #f8efe4;
+  padding: 44rpx 32rpx 48rpx;
+  display: flex;
+  align-items: center;
+}
+
+.mine-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #3d352d;
+  border: 3rpx solid rgba(214, 177, 134, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  color: #e6c69c;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mine-avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.mine-meta {
+  margin-left: 24rpx;
+  flex: 1;
+}
+
+.mine-name {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.mine-sub {
+  font-size: 23rpx;
+  color: rgba(248, 239, 228, 0.78);
+  margin-top: 8rpx;
+}
+
+.mine-badge {
+  display: inline-block;
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(181, 142, 99, 0.25);
+  color: #f0d5b2;
+}
+
+.mine-badge.ok {
+  background: rgba(31, 132, 90, 0.28);
+  color: #9be8c3;
+}
+
+.mine-card {
+  padding: 28rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 14rpx;
+}
+
+.card-desc {
+  font-size: 24rpx;
+  color: #5c564f;
+  line-height: 1.7;
+  margin-bottom: 24rpx;
+}
+
+.bold-ink {
+  font-weight: 600;
+  color: #1f1d1b;
+}
+
+.muted-id {
+  font-size: 22rpx;
+  color: #938b82;
+}
+
+.info-row {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f4f0ea;
+  font-size: 26rpx;
+}
+
+.info-row:last-of-type {
+  border-bottom: none;
+}
+
+.info-k {
+  color: #938b82;
+}
+
+.info-v {
+  color: #1f1d1b;
+}
+
+.c-strong {
+  font-weight: 600;
+  color: #1f1d1b;
+}
+
+.c-copy {
+  font-size: 22rpx;
+  color: #946f46;
+  margin-left: 12rpx;
+}
+
+.action-row {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 22rpx;
+}
+
+.btn-wx-green {
+  background: #07c160;
+  color: #ffffff;
+  border-radius: 18rpx;
+  text-align: center;
+  padding: 22rpx 24rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.sheet-submit-btn {
+  width: 100% !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+  box-sizing: border-box;
+}
+
+.sheet-submit-btn::after {
+  border: none;
+}
+
+.btn-minimal {
+  margin-top: 16rpx;
+  background: #faf8f5;
+  border: 1rpx solid #dfd8cd;
+  color: #5c564f;
+  border-radius: 18rpx;
+  text-align: center;
+  padding: 20rpx 24rpx;
+  font-size: 26rpx;
+}
+
+.btn-logout {
+  padding: 18rpx 28rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #dfd8cd;
+  background: #faf8f5;
+  color: #5c564f;
+  font-size: 26rpx;
+}
+
+.btn-skip {
+  text-align: center;
+  color: #938b82;
+  font-size: 24rpx;
+  padding: 20rpx 0 4rpx;
+}
+
+.mini-gold-btn {
+  font-size: 22rpx;
+  color: #946f46;
+  border: 1rpx solid #b58e63;
+  border-radius: 999rpx;
+  padding: 6rpx 18rpx;
+}
+
+.empty-tip {
+  text-align: center;
+  color: #938b82;
+  font-size: 24rpx;
+  padding: 36rpx 12rpx;
+}
+
+.bk-item {
+  background: #fcfbf9;
+  border: 1rpx solid #f0ebe2;
+  border-radius: 16rpx;
+  padding: 22rpx;
+  margin-bottom: 16rpx;
+}
+
+.bk-item:last-child {
+  margin-bottom: 0;
+}
+
+.bk-service {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.st-pill {
+  font-size: 21rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+}
+
+.st-pending { background: #fff3dd; color: #9d6406; }
+.st-contacted { background: #e8f1ff; color: #1d57a8; }
+.st-quoted { background: #eaf4ff; color: #17609e; }
+.st-locked { background: #e6f6ee; color: #1a7a51; }
+.st-shooting { background: #f2ebff; color: #6741b8; }
+.st-completed { background: #f8efe2; color: #8f6230; }
+.st-closed { background: #f1efec; color: #7a736b; }
+
+.bk-line {
+  font-size: 24rpx;
+  color: #5c564f;
+  line-height: 1.65;
+}
+
+.bk-remark {
+  margin-top: 10rpx;
+  padding: 12rpx 16rpx;
+  background: #ffffff;
+  border-radius: 10rpx;
+  font-size: 23rpx;
+  color: #946f46;
+}
+
+.sheet-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 16, 14, 0.56);
+  display: flex;
+  align-items: flex-end;
+  z-index: 99;
+}
+
+.sheet-box {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 34rpx 30rpx 44rpx;
+  box-sizing: border-box;
+}
+
+.sheet-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.sheet-sub {
+  font-size: 23rpx;
+  color: #938b82;
+  margin: 6rpx 0 24rpx;
+}
+
+.avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 22rpx;
+}
+
+.nick-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.avatar-btn {
+  width: 112rpx !important;
+  min-width: 112rpx !important;
+  max-width: 112rpx !important;
+  height: 112rpx !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  border: 2rpx dashed #d4c4af;
+  background: #faf8f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  line-height: 1 !important;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar-preview {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  display: block;
+}
+
+.avatar-placeholder {
+  font-size: 20rpx;
+  color: #946f46;
+}
+
+.f-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.f-half {
+  width: 48%;
+}
+
+.f-item {
+  margin-bottom: 20rpx;
+}
+
+.f-label {
+  font-size: 23rpx;
+  color: #5c564f;
+  margin-bottom: 10rpx;
+  line-height: 1.3;
+}
+
+.f-input {
+  width: 100%;
+  height: 76rpx;
+  box-sizing: border-box;
+  background: #fcfbf9;
+  border: 1rpx solid #e2dcd2;
+  border-radius: 14rpx;
+  padding: 0 22rpx;
+  font-size: 26rpx;
+  line-height: 74rpx;
+}
+
+.f-picker {
+  display: flex;
+  align-items: center;
+}
+
+.f-placeholder {
+  color: #938b82;
+}
+
+.phone-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.phone-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.wx-phone-btn {
+  width: 176rpx !important;
+  min-width: 176rpx !important;
+  max-width: 176rpx !important;
+  flex-shrink: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 76rpx !important;
+  line-height: 74rpx !important;
+  border-radius: 14rpx !important;
+  background: #eaf8f0;
+  border: 1rpx solid #a5e0be;
+  color: #07a853;
+  font-size: 24rpx;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.wx-phone-btn::after {
+  border: none;
+}
+
+.privacy-note {
+  font-size: 21rpx;
+  color: #938b82;
+  line-height: 1.55;
+  margin-bottom: 20rpx;
+}

@@ -1,0 +1,111 @@
+.pkg-page {
+  padding-bottom: 40rpx;
+}
+
+.pkg-head {
+  padding: 24rpx 28rpx 10rpx;
+}
+
+.pills-bar {
+  white-space: nowrap;
+  padding: 8rpx 28rpx 18rpx;
+}
+
+.pills-row {
+  display: inline-flex;
+}
+
+.pill {
+  padding: 10rpx 26rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  border: 1rpx solid #ede8e0;
+  color: #5c564f;
+  font-size: 24rpx;
+}
+
+.pill.active {
+  background: #1f1d1b;
+  border-color: #1f1d1b;
+  color: #f7efe5;
+}
+
+.pkg-list {
+  padding: 0 28rpx;
+}
+
+.pkg-cover-wrap {
+  position: relative;
+  height: 300rpx;
+}
+
+.pkg-cover {
+  width: 100%;
+  height: 100%;
+}
+
+.pkg-badge {
+  position: absolute;
+  top: 18rpx;
+  left: 18rpx;
+  background: #b58e63;
+  color: #ffffff;
+  font-size: 20rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+}
+
+.pkg-body {
+  padding: 26rpx;
+}
+
+.pkg-name {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  font-size: 32rpx;
+  font-weight: 600;
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.pkg-price-box {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.pkg-unit {
+  font-size: 22rpx;
+  color: #938b82;
+}
+
+.pkg-chips {
+  margin: 14rpx 0 8rpx;
+}
+
+.pkg-summary {
+  font-size: 25rpx;
+  color: #5c564f;
+  margin-bottom: 14rpx;
+}
+
+.deliv-item {
+  font-size: 24rpx;
+  color: #5c564f;
+  margin-bottom: 8rpx;
+  display: flex;
+}
+
+.deliv-ok {
+  color: #b58e63;
+  font-weight: 700;
+  margin-right: 10rpx;
+}
+
+.pkg-foot {
+  margin-top: 20rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #ede8e0;
+  font-size: 24rpx;
+  color: #946f46;
+  font-weight: 500;
+}

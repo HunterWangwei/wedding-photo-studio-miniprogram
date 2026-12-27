@@ -1,0 +1,114 @@
+<view class="home-page">
+  <view class="offline-tip" wx:if="{{usingFallback}}">
+    当前未连接后台服务，请启动 backend/photo-admin.exe 后下拉刷新
+  </view>
+
+  <!-- 沉浸式 Banner 轮播 -->
+  <swiper class="hero-swiper" wx:if="{{banners.length > 0}}" indicator-dots="true" indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#ffffff" autoplay="true" interval="4500" circular="true">
+    <swiper-item wx:for="{{banners}}" wx:key="id" bindtap="onBannerTap" data-type="{{item.linkType}}" data-target="{{item.linkTarget}}">
+      <view class="hero-slide">
+        <image class="hero-img" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="hero-scrim"></view>
+        <view class="hero-copy">
+          <view class="hero-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+          <view class="hero-title">{{item.title}}</view>
+          <view class="hero-sub">{{item.subtitle}}</view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 4 宫格业务入口 -->
+  <view class="svc-grid">
+    <view class="svc-item" wx:for="{{services}}" wx:key="name" bindtap="onServiceTap" data-cat="{{item.cat}}" data-tab="{{item.tab}}">
+      <view class="svc-badge">
+        <image class="svc-icon-img" src="/images/icons/{{item.icon || 'heart'}}.png" mode="aspectFit"></image>
+      </view>
+      <view class="svc-name">{{item.name}}</view>
+      <view class="svc-en">{{item.en}}</view>
+    </view>
+  </view>
+
+  <!-- 精选真实客片 -->
+  <view class="sec">
+    <view class="flex-between sec-head">
+      <view>
+        <view class="sec-eyebrow">REAL WEDDING</view>
+        <view class="sec-title">精选真实客片</view>
+      </view>
+      <view class="sec-more" bindtap="goAllWorks">全部客片 ›</view>
+    </view>
+
+    <view class="grid-2">
+      <view class="case-card" wx:for="{{featuredWorks}}" wx:key="id" bindtap="goWorkDetail" data-id="{{item.id}}">
+        <view class="case-img-wrap">
+          <image class="case-img" src="{{item.coverImage}}" mode="aspectFill"></image>
+          <view class="case-real-badge" wx:if="{{item.isRealClient}}">真实客片</view>
+          <view class="case-count">{{item.images.length}}P</view>
+        </view>
+        <view class="case-body">
+          <view class="case-title">{{item.title}}</view>
+          <view class="case-venue">📍 {{item.venue || item.location}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 严选透明套系 -->
+  <view class="sec" wx:if="{{featuredPackages.length > 0}}">
+    <view class="flex-between sec-head">
+      <view>
+        <view class="sec-eyebrow">SIGNATURE PACKAGES</view>
+        <view class="sec-title">严选透明套系</view>
+      </view>
+      <view class="sec-more" bindtap="goAllPackages">全部报价 ›</view>
+    </view>
+
+    <scroll-view class="pkg-scroll" scroll-x="true">
+      <view class="pkg-rail">
+        <view class="pkg-mini" wx:for="{{featuredPackages}}" wx:key="id" bindtap="goPackageDetail" data-id="{{item.id}}">
+          <view class="pkg-mini-cover">
+            <image class="pkg-mini-img" src="{{item.coverImage}}" mode="aspectFill"></image>
+            <view class="pkg-badge" wx:if="{{item.badge}}">{{item.badge}}</view>
+          </view>
+          <view class="pkg-mini-body">
+            <view class="pkg-mini-name">{{item.name}}</view>
+            <view class="pkg-mini-meta">{{item.teamConfig}}</view>
+            <view class="pkg-price-row">
+              <text class="price-text">¥{{item.price}}</text>
+              <text class="pkg-unit">/{{item.unit}}</text>
+              <text class="price-orig" wx:if="{{item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 新人真实口碑 -->
+  <view class="sec" wx:if="{{reviews.length > 0}}">
+    <view class="sec-head">
+      <view class="sec-eyebrow">LOVE NOTES</view>
+      <view class="sec-title">新人真实口碑</view>
+    </view>
+    <view class="card rev-card" wx:for="{{reviews}}" wx:key="id">
+      <view class="flex-between rev-top">
+        <view>
+          <view class="rev-couple">{{item.coupleName}}</view>
+          <view class="rev-venue">{{item.venue}} · {{item.serviceType}}</view>
+        </view>
+        <view class="rev-stars">★★★★★</view>
+      </view>
+      <view class="rev-text">“{{item.content}}”</view>
+    </view>
+  </view>
+
+  <!-- 黄金档期 CTA -->
+  <view class="cta-banner" bindtap="goBooking">
+    <view>
+      <view class="cta-title">查询 2026 黄金婚期档期</view>
+      <view class="cta-sub">获取同场地完整客片 & 1对1 拍摄方案</view>
+    </view>
+    <view class="cta-pill">免费查档</view>
+  </view>
+</view>

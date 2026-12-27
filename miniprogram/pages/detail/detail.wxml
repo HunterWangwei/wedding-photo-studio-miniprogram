@@ -1,0 +1,57 @@
+<view class="wd-page" wx:if="{{work}}">
+  <image class="wd-hero" src="{{work.coverImage}}" mode="aspectFill"></image>
+
+  <view class="wd-body">
+    <view class="wd-badges">
+      <text class="dark-chip" wx:if="{{work.isRealClient}}" style="margin-right:12rpx;">真实客片</text>
+      <text class="gold-chip">{{work.category}}</text>
+      <text class="gold-chip" wx:if="{{work.style}}">{{work.style}}</text>
+    </view>
+
+    <view class="wd-title">{{work.title}}</view>
+
+    <view class="card meta-grid">
+      <view class="meta-cell">
+        <view class="meta-k">拍摄场地 / 酒店</view>
+        <view class="meta-v">{{work.venue || work.location || '-'}}</view>
+      </view>
+      <view class="meta-cell">
+        <view class="meta-k">主拍摄影师</view>
+        <view class="meta-v">{{work.photographer || '团队主拍'}}</view>
+      </view>
+      <view class="meta-cell">
+        <view class="meta-k">拍摄日期</view>
+        <view class="meta-v">{{work.date || '-'}}</view>
+      </view>
+      <view class="meta-cell">
+        <view class="meta-k">客片热度</view>
+        <view class="meta-v">{{work.views || 0}} 浏览 · {{work.images.length}} 张</view>
+      </view>
+    </view>
+
+    <view class="story-quote" wx:if="{{work.description}}">{{work.description}}</view>
+
+    <view class="card gallery-item" wx:for="{{work.images}}" wx:key="url">
+      <image class="gallery-img" src="{{item.url}}" mode="widthFix" bindtap="previewImage" data-url="{{item.url}}"></image>
+      <view class="gallery-desc" wx:if="{{item.desc}}">{{item.desc}}</view>
+    </view>
+
+    <view class="linked-pkg" wx:if="{{work.relatedPackage}}" bindtap="openLinkedPackage">
+      <view>
+        <view class="lp-tag">同款拍摄套系</view>
+        <view class="lp-name">{{work.relatedPackage.name}}</view>
+        <view class="lp-sub">{{work.relatedPackage.teamConfig}}</view>
+      </view>
+      <view style="text-align:right;">
+        <view class="price-text" style="font-size:34rpx;">¥{{work.relatedPackage.price}}</view>
+        <view class="lp-more">查看清单 ›</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="sticky-bar">
+    <button class="btn-outline-gold share-btn" open-type="share">分享给伴侣</button>
+    <view class="btn-ink" style="flex:1;margin-left:18rpx;" bindtap="bookSameStyle">预约同款风格与档期</view>
+  </view>
+</view>
+<view class="empty-box" wx:else>正在展开客片故事...</view>

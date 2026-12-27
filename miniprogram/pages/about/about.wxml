@@ -1,0 +1,145 @@
+<view class="bk-page">
+  <view class="bk-banner">
+    <view class="bk-eyebrow">SCHEDULE INQUIRY</view>
+    <view class="bk-title">在线查询您的婚期档期</view>
+    <view class="bk-sub">提交后 30 分钟内由专属顾问一对一微信回复档期与完整客片</view>
+  </view>
+
+  <view class="card bk-card">
+    <block wx:if="{{submittedLead}}">
+      <view class="bk-done">
+        <view class="bk-ok">✓</view>
+        <view class="bk-done-title">预约档期已提交</view>
+        <view class="bk-done-sub">预约单号 #{{submittedLead.id}} 已同步至工作室后台{{submittedLead.customerId ? '并关联到您的微信账号' : ''}}，顾问将尽快联系您。</view>
+        <view class="flex-row" style="justify-content:center;flex-wrap:wrap;margin-top:24rpx;gap:14rpx;">
+          <view wx:if="{{customer}}" class="btn-outline-gold" bindtap="goMine">查看我的预约</view>
+          <view class="btn-outline-gold" bindtap="copyContact" data-text="{{about.wechat}}">复制顾问微信</view>
+          <view class="btn-ink" bindtap="resetForm">再填一条</view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="prefill-bar" wx:if="{{customer}}">
+        <view class="prefill-text">
+          <block wx:if="{{prefilled}}">已自动填入微信信息（{{customer.nickname}}），您可直接手动修改</block>
+          <block wx:else>当前已登录（{{customer.nickname}}），提交后将关联您的微信账号</block>
+        </view>
+        <view class="prefill-action" wx:if="{{prefilled}}" bindtap="clearPrefill">清空重填</view>
+        <view class="prefill-action" wx:elif="{{skipPrefill}}" bindtap="restorePrefill">重新填充</view>
+        <view class="prefill-action" wx:else bindtap="goMine">补充资料</view>
+      </view>
+      <view class="prefill-bar" wx:else>
+        <view class="prefill-text">微信登录后可自动填表并追踪进度（也可免登录直接提交）</view>
+        <view class="prefill-action" bindtap="goMine">去登录</view>
+      </view>
+
+      <view class="f-row">
+        <view class="f-item f-half">
+          <view class="f-label">您的称呼 *</view>
+          <input class="f-input" placeholder="如：林小姐 / 陈先生" value="{{form.name}}" bindinput="onInput" data-field="name" />
+        </view>
+        <view class="f-item f-half">
+          <view class="f-label">手机号码 *</view>
+          <input class="f-input" type="number" placeholder="方便顾问联系" value="{{form.phone}}" bindinput="onInput" data-field="phone" />
+        </view>
+      </view>
+      <view class="f-row">
+        <view class="f-item f-half">
+          <view class="f-label">预计婚期</view>
+          <picker mode="date" value="{{form.weddingDate}}" bindchange="onDateChange">
+            <view class="f-input">{{form.weddingDate || '请选择日期'}}</view>
+          </picker>
+        </view>
+        <view class="f-item f-half">
+          <view class="f-label">咨询业务</view>
+          <picker range="{{serviceTypes}}" value="{{serviceIdx}}" bindchange="onServiceChange">
+            <view class="f-input">{{serviceTypes[serviceIdx]}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="f-item">
+        <view class="f-label">预算区间</view>
+        <picker range="{{budgets}}" value="{{budgetIdx}}" bindchange="onBudgetChange">
+          <view class="f-input">{{budgets[budgetIdx]}}</view>
+        </picker>
+      </view>
+      <view class="f-item">
+        <view class="f-label">意向套系（选填）</view>
+        <picker range="{{packageOptions}}" value="{{packageIdx}}" bindchange="onPackageChange">
+          <view class="f-input" style="{{packageIdx > 0 ? 'color:#946f46;' : ''}}">{{packageOptions[packageIdx]}}</view>
+        </picker>
+      </view>
+      <view class="f-item">
+        <view class="f-label">婚礼城市 / 酒店场地</view>
+        <input class="f-input" placeholder="如：上海 · 浦东香格里拉" value="{{form.venue}}" bindinput="onInput" data-field="venue" />
+      </view>
+      <view class="f-item">
+        <view class="f-label">顾问 / 摄影师推荐码（选填）</view>
+        <input class="f-input" placeholder="如有专属推荐码可填写，如 LS888" value="{{form.referralCode}}" bindinput="onInput" data-field="referralCode" />
+      </view>
+      <view class="f-item">
+        <view class="f-label">需求备注</view>
+        <textarea class="f-textarea" placeholder="想指定摄影师、双机位或想看同酒店客片" value="{{form.notes}}" bindinput="onInput" data-field="notes" />
+      </view>
+      <view class="btn-ink" style="margin-top:16rpx;" bindtap="submitBooking">{{submitting ? '提交中...' : '立即提交查档期'}}</view>
+    </block>
+  </view>
+
+  <!-- 核心摄影师团队 -->
+  <view class="sec" wx:if="{{team.length > 0}}">
+    <view class="sec-eyebrow">OUR PHOTOGRAPHERS</view>
+    <view class="sec-title" style="margin-bottom:20rpx;">核心影像团队</view>
+    <scroll-view class="team-scroll" scroll-x="true">
+      <view class="team-rail">
+        <view class="card team-card" wx:for="{{team}}" wx:key="id">
+          <view class="flex-row" style="margin-bottom:14rpx;">
+            <image class="team-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+            <view style="margin-left:16rpx;">
+              <view class="team-name">{{item.name}}</view>
+              <view class="team-role">{{item.role}}</view>
+            </view>
+          </view>
+          <view class="team-exp">{{item.experience}}</view>
+          <view class="team-bio">{{item.bio}}</view>
+          <view class="team-tags" wx:if="{{item.styles && item.styles.length}}">
+            <text class="gold-chip team-chip" wx:for="{{item.styles}}" wx:for-item="st" wx:key="*this">{{st}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 工作室档案 -->
+  <view class="sec">
+    <view class="sec-eyebrow">ABOUT STUDIO</view>
+    <view class="sec-title" style="margin-bottom:20rpx;">{{about.name}}</view>
+    <view class="card studio-card">
+      <view class="studio-text">{{about.aboutMe}}</view>
+      <view class="studio-quote" wx:if="{{about.philosophy}}">{{about.philosophy}}</view>
+      <view class="c-row flex-between" wx:if="{{about.wechat}}" bindtap="copyContact" data-text="{{about.wechat}}">
+        <text class="c-k">预约微信</text>
+        <view class="c-v">
+          <text class="c-strong">{{about.wechat}}</text>
+          <text class="c-copy">复制</text>
+        </view>
+      </view>
+      <view class="c-row flex-between" wx:if="{{about.phone}}" bindtap="copyContact" data-text="{{about.phone}}">
+        <text class="c-k">联系电话</text>
+        <view class="c-v">
+          <text>{{about.phone}}</text>
+          <text class="c-copy">复制</text>
+        </view>
+      </view>
+      <view class="c-row flex-between" wx:if="{{about.address}}" bindtap="copyContact" data-text="{{about.address}}">
+        <text class="c-k">门店地址</text>
+        <text class="c-v">{{about.address}}</text>
+      </view>
+      <view class="c-row flex-between" wx:if="{{about.businessHours}}">
+        <text class="c-k">营业时间</text>
+        <text class="c-v">{{about.businessHours}}</text>
+      </view>
+    </view>
+    <view class="bk-footer">{{about.copyright}}</view>
+  </view>
+</view>

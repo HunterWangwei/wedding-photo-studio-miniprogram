@@ -1,0 +1,72 @@
+<view class="pd-page" wx:if="{{pkg}}">
+  <image class="pd-hero" src="{{pkg.coverImage}}" mode="aspectFill"></image>
+  <view class="pd-body">
+    <view class="flex-between">
+      <view>
+        <text class="price-text" style="font-size:48rpx;">¥{{pkg.price}}</text>
+        <text style="font-size:24rpx;color:#938b82;">/{{pkg.unit}}</text>
+        <text class="price-orig" wx:if="{{pkg.originalPrice > pkg.price}}">¥{{pkg.originalPrice}}</text>
+      </view>
+      <text class="gold-chip" wx:if="{{pkg.badge}}">{{pkg.badge}}</text>
+    </view>
+
+    <view class="pd-title">{{pkg.name}}</view>
+    <view class="pd-summary">{{pkg.summary}}</view>
+
+    <view class="card pd-meta">
+      <view class="pd-meta-item">
+        <view class="meta-k">人员与机位配置</view>
+        <view class="meta-v">{{pkg.teamConfig}}</view>
+      </view>
+      <view class="pd-meta-item">
+        <view class="meta-k">服务时长</view>
+        <view class="meta-v">{{pkg.duration}}</view>
+      </view>
+    </view>
+
+    <view class="card pd-box">
+      <view class="pd-box-title">✦ 交付标准与服务清单</view>
+      <view class="pd-li" wx:for="{{pkg.deliverables}}" wx:key="*this">
+        <text class="pd-check">✓</text>
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <view class="card pd-gift-box" wx:if="{{pkg.gifts && pkg.gifts.length > 0}}">
+      <view class="pd-box-title" style="color:#946f46;">🎁 预订专属礼遇与保障</view>
+      <view class="pd-li" wx:for="{{pkg.gifts}}" wx:key="*this">
+        <text class="pd-check">✦</text>
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{processSteps.length > 0}}" style="margin-top:32rpx;">
+      <view class="sec-eyebrow">WORKFLOW</view>
+      <view class="sec-title" style="font-size:32rpx;margin-bottom:20rpx;">标准化服务流程</view>
+      <view class="card tl-item" wx:for="{{processSteps}}" wx:key="step">
+        <view class="tl-num">{{item.step}}</view>
+        <view class="tl-main">
+          <view class="tl-title">{{item.title}}</view>
+          <view class="tl-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{faq.length > 0}}" style="margin-top:32rpx;">
+      <view class="sec-eyebrow">Q & A</view>
+      <view class="sec-title" style="font-size:32rpx;margin-bottom:20rpx;">新人常见问题</view>
+      <view class="card faq-card" wx:for="{{faq}}" wx:key="question">
+        <view class="faq-q flex-between" bindtap="toggleFaq" data-idx="{{index}}">
+          <text>{{item.question}}</text>
+          <text>{{openFaqIndex === index ? '−' : '+'}}</text>
+        </view>
+        <view class="faq-a" wx:if="{{openFaqIndex === index}}">{{item.answer}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="sticky-bar">
+    <view class="btn-outline-gold" bindtap="copyWechat">复制顾问微信</view>
+    <view class="btn-ink" style="flex:1;margin-left:18rpx;" bindtap="bookThisPackage">立即预约该套系档期</view>
+  </view>
+</view>

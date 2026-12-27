@@ -1,0 +1,114 @@
+.works-page {
+  padding-bottom: 40rpx;
+}
+
+.search-wrap {
+  padding: 20rpx 28rpx 12rpx;
+}
+
+.search-box {
+  background: #ffffff;
+  border: 1rpx solid #ede8e0;
+  border-radius: 999rpx;
+  padding: 14rpx 26rpx;
+}
+
+.search-input {
+  font-size: 26rpx;
+}
+
+.pills-bar {
+  white-space: nowrap;
+  padding: 8rpx 28rpx 14rpx;
+}
+
+.pills-row {
+  display: inline-flex;
+}
+
+.pill {
+  padding: 10rpx 26rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  border: 1rpx solid #ede8e0;
+  color: #5c564f;
+  font-size: 24rpx;
+}
+
+.pill.active {
+  background: #1f1d1b;
+  border-color: #1f1d1b;
+  color: #f7efe5;
+}
+
+.pill-sm {
+  padding: 6rpx 20rpx;
+  margin-right: 14rpx;
+  border-radius: 999rpx;
+  background: #f5ede3;
+  color: #946f46;
+  font-size: 22rpx;
+}
+
+.pill-sm.active {
+  background: #b58e63;
+  color: #ffffff;
+}
+
+.works-list {
+  padding: 8rpx 28rpx;
+}
+
+.work-img-wrap {
+  position: relative;
+  height: 410rpx;
+}
+
+.work-img {
+  width: 100%;
+  height: 100%;
+}
+
+.work-real {
+  position: absolute;
+  top: 18rpx;
+  left: 18rpx;
+}
+
+.work-cnt {
+  position: absolute;
+  right: 18rpx;
+  bottom: 18rpx;
+  background: rgba(0, 0, 0, 0.56);
+  color: #ffffff;
+  font-size: 20rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 8rpx;
+}
+
+.work-body {
+  padding: 24rpx;
+}
+
+.work-title {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 10rpx;
+}
+
+.work-meta {
+  font-size: 23rpx;
+  color: #946f46;
+  margin-bottom: 10rpx;
+}
+
+.work-desc {
+  font-size: 25rpx;
+  color: #5c564f;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

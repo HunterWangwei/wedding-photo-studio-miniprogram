@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>屿光影像 · 婚庆摄影工作室 H5 展示</title>
+  <style>
+    :root {
+      --canvas: #faf8f5;
+      --card: #ffffff;
+      --ink: #1f1d1b;
+      --ink-sub: #5c564f;
+      --ink-muted: #938b82;
+      --gold: #b58e63;
+      --gold-dark: #946f46;
+      --gold-soft: #f5ede3;
+      --border: #ede8e0;
+      --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: radial-gradient(circle at 18% 12%, #efe8dd 0%, #e5dfd5 55%, #dcd5c9 100%);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Desktop Showcase Stage */
+    .stage {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+      gap: 12px;
+    }
+
+    .stage-bar {
+      width: 100%;
+      max-width: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid #dbd3c6;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .stage-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #1f845a;
+      box-shadow: 0 0 0 3px rgba(31, 132, 90, 0.2);
+    }
+
+    .stage-btns { display: flex; gap: 8px; }
+    .stage-btn {
+      border: 1px solid #d4cbbd;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .stage-btn:hover { background: #fff; }
+    .stage-btn.dark { background: var(--ink); color: #f6ede2; border-color: var(--ink); }
+
+    /* Phone Shell */
+    .phone {
+      width: 402px;
+      max-width: 100%;
+      height: 808px;
+      max-height: calc(100vh - 82px);
+      background: var(--canvas);
+      border-radius: 38px;
+      border: 10px solid #1b1917;
+      box-shadow: 0 28px 70px rgba(28, 24, 18, 0.26);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* WeChat Top Navbar */
+    .wx-nav {
+      height: 52px;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .wx-nav-left { width: 78px; display: flex; align-items: center; }
+    .wx-back {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 6px 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .wx-title {
+      flex: 1;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wx-capsule {
+      width: 78px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(31, 29, 27, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      font-size: 12px;
+      color: var(--ink);
+      user-select: none;
+    }
+    .wx-cap-sep { width: 1px; height: 13px; background: rgba(31, 29, 27, 0.14); }
+
+    /* Scroll Body */
+    .wx-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+    .wx-body::-webkit-scrollbar { width: 0; }
+
+    /* Editorial Section Headers */
+    .sec { padding: 22px 16px 6px; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .sec-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .sec-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+    .sec-more {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    /* Hero Banner Carousel */
+    .hero-wrap {
+      position: relative;
+      height: 316px;
+      overflow: hidden;
+      background: #24201c;
+    }
+    .hero-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      cursor: pointer;
+    }
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 17, 14, 0.08) 0%, rgba(20, 17, 14, 0.32) 48%, rgba(20, 17, 14, 0.84) 100%);
+    }
+    .hero-copy {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 28px;
+      color: #fff;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(181, 142, 99, 0.86);
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.32;
+      font-weight: 600;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+    .hero-sub {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.84);
+      margin-top: 6px;
+    }
+    .hero-dots {
+      position: absolute;
+      bottom: 11px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .hero-dot {
+      width: 16px;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.36);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .hero-dot.active { width: 28px; background: #fff; }
+
+    /* Service Quick Grid */
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 16px 16px 4px;
+    }
+    .svc-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .svc-item:active { transform: scale(0.97); }
+    .svc-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 6px;
+    }
+    .svc-icon svg { width: 17px; height: 17px; }
+    .svc-name { font-size: 12.5px; font-weight: 500; color: var(--ink); }
+    .svc-en { font-size: 9.5px; color: var(--ink-muted); letter-spacing: 0.06em; margin-top: 1px; }
+
+    /* 2-Col Real Wedding Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .case-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.16s;
+    }
+    .case-card:active { transform: scale(0.98); }
+    .case-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #eae4da;
+      overflow: hidden;
+    }
+    .case-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .case-real-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(31, 29, 27, 0.72);
+      backdrop-filter: blur(4px);
+      color: #f4e2c8;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .case-count {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .case-body { padding: 10px 10px 12px; }
+    .case-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .case-venue {
+      font-size: 11px;
+      color: var(--gold-dark);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Horizontal Packages Rail */
+    .h-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    .pkg-mini {
+      min-width: 248px;
+      max-width: 248px;
+      scroll-snap-align: start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .pkg-mini-cover {
+      height: 128px;
+      position: relative;
+      background: #e9e3d9;
+    }
+    .pkg-mini-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pkg-badge {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .pkg-mini-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .pkg-mini-name { font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+    .pkg-mini-meta { font-size: 11.5px; color: var(--ink-muted); }
+    .pkg-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .pkg-price {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+    .pkg-unit { font-size: 11.5px; color: var(--ink-muted); }
+    .pkg-orig { font-size: 12px; color: var(--ink-muted); text-decoration: line-through; }
+
+    /* Testimonials */
+    .rev-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .rev-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .rev-couple { font-weight: 600; font-size: 13.5px; }
+    .rev-venue { font-size: 11.5px; color: var(--gold-dark); }
+    .rev-stars { color: #d59d36; font-size: 12px; letter-spacing: 1px; }
+    .rev-text {
+      font-size: 12.8px;
+      line-height: 1.7;
+      color: var(--ink-sub);
+    }
+
+    /* Dark Luxury CTA Banner */
+    .cta-banner {
+      margin: 14px 16px 26px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #24211e 0%, #3a3028 100%);
+      color: #f8efe4;
+      padding: 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .cta-banner h4 {
+      margin: 0 0 4px;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .cta-banner p { margin: 0; font-size: 12px; color: rgba(248, 239, 228, 0.74); }
+    .cta-pill {
+      background: var(--gold);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* Works Gallery Tab */
+    .search-wrap { padding: 12px 16px 8px; }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+    }
+    .search-box input {
+      border: 0;
+      outline: none;
+      background: transparent;
+      flex: 1;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .pills-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 16px 10px;
+      scrollbar-width: none;
+    }
+    .pills-bar::-webkit-scrollbar { display: none; }
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-sub);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12.5px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #f7efe5;
+    }
+    .pill-sm {
+      font-size: 11.5px;
+      padding: 3px 10px;
+      border-color: transparent;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+    }
+    .pill-sm.active {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .work-large {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 0 16px 14px;
+      cursor: pointer;
+    }
+    .work-large-img {
+      position: relative;
+      height: 224px;
+      background: #ebe5dc;
+    }
+    .work-large-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .work-large-body { padding: 14px; }
+    .work-large-title {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .work-large-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+    .work-large-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Package Full Cards */
+    .pkg-full {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 0 16px 16px;
+      cursor: pointer;
+    }
+    .pkg-full-head {
+      height: 158px;
+      position: relative;
+    }
+    .pkg-full-head img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pkg-full-body { padding: 15px; }
+    .pkg-spec-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .spec-chip {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+    }
+    .deliv-list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .deliv-list li {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      display: flex;
+      gap: 7px;
+      line-height: 1.5;
+    }
+    .deliv-check { color: var(--gold); font-weight: 700; }
+
+    /* Detail Pages (Work Detail & Package Detail) */
+    .detail-hero {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+    .detail-pad { padding: 16px 16px 96px; }
+    .detail-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      font-size: 12px;
+    }
+    .meta-k { color: var(--ink-muted); font-size: 11px; }
+    .meta-v { color: var(--ink); font-weight: 500; margin-top: 2px; }
+    .story-quote {
+      background: #fff;
+      border-left: 3px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--ink-sub);
+      margin-bottom: 16px;
+    }
+    .gallery-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .gallery-card img { width: 100%; display: block; cursor: zoom-in; }
+    .gallery-cap {
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      text-align: center;
+    }
+    .linked-pkg {
+      background: linear-gradient(135deg, #fbf7f1 0%, #f4eadc 100%);
+      border: 1px solid #e3d2bc;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+
+    /* Process Timeline & FAQ */
+    .timeline { display: flex; flex-direction: column; gap: 12px; }
+    .tl-item {
+      display: flex;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .tl-num {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      width: 28px;
+      flex-shrink: 0;
+    }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .faq-a {
+      padding: 0 14px 12px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--ink-sub);
+    }
+
+    /* Sticky Detail Bottom Conversion Bar */
+    .sticky-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      z-index: 25;
+    }
+    .btn-outline-gold {
+      border: 1px solid var(--gold);
+      background: #fff;
+      color: var(--gold-dark);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-solid-ink {
+      flex: 1;
+      border: 0;
+      background: var(--ink);
+      color: #f8efe4;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Booking Form & Studio Page */
+    .booking-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin: 14px 16px;
+    }
+    .b-field { margin-bottom: 12px; }
+    .b-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-sub);
+      margin-bottom: 5px;
+    }
+    .b-field input, .b-field select, .b-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #e2dcd2;
+      border-radius: 10px;
+      background: #fcfbf9;
+      font-size: 13.5px;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .b-field input:focus, .b-field select:focus, .b-field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #fff;
+    }
+    .b-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .team-card {
+      min-width: 224px;
+      max-width: 224px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      scroll-snap-align: start;
+    }
+    .team-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .team-avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .team-name { font-weight: 600; font-size: 14.5px; }
+    .team-role { font-size: 11px; color: var(--gold-dark); }
+    .team-bio { font-size: 12px; color: var(--ink-sub); line-height: 1.6; }
+
+    .contact-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 0 16px 20px;
+    }
+    .c-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid #f4f0ea;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .c-row:last-child { border-bottom: 0; }
+
+    /* Bottom 5-Tab Bar */
+    .wx-tabbar {
+      height: 60px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .wx-tab {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--ink-muted);
+      font-size: 10px;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    .wx-tab svg { width: 20px; height: 20px; }
+    .wx-tab.active { color: var(--ink); font-weight: 600; }
+    .wx-tab.active svg { color: var(--gold-dark); }
+
+    /* Personal Center & Optional WeChat Auth Sheet */
+    .mine-hero {
+      background: linear-gradient(135deg, #24211e 0%, #3b3128 100%);
+      color: #f8efe4;
+      padding: 24px 18px 26px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .mine-avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(214, 177, 134, 0.55);
+      background: #3d352d;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      color: #e6c69c;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .mine-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mine-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(181, 142, 99, 0.25);
+      color: #f0d5b2;
+      margin-top: 5px;
+    }
+    .mine-badge.ok { background: rgba(31, 132, 90, 0.26); color: #9be8c3; }
+    .mine-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px;
+      margin: 12px 16px;
+    }
+    .mine-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .mine-bk-item {
+      border: 1px solid #f0ebe2;
+      background: #fcfbf9;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .mine-bk-item:last-child { margin-bottom: 0; }
+    .bk-status-pill {
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .bk-status-pending { background: #fff3dd; color: #9d6406; }
+    .bk-status-contacted { background: #e8f1ff; color: #1d57a8; }
+    .bk-status-quoted { background: #eaf4ff; color: #17609e; }
+    .bk-status-locked { background: #e6f6ee; color: #1a7a51; }
+    .bk-status-shooting { background: #f2ebff; color: #6741b8; }
+    .bk-status-completed { background: #f8efe2; color: #8f6230; }
+    .bk-status-closed { background: #f1efec; color: #7a736b; }
+
+    .prefill-bar {
+      background: #fbf5ec;
+      border: 1px solid #e6d5bd;
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-sub);
+    }
+    .prefill-bar strong { color: var(--gold-dark); }
+    .prefill-btn {
+      border: 1px solid var(--gold);
+      background: #fff;
+      color: var(--gold-dark);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .wx-sheet-mask {
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 16, 14, 0.56);
+      z-index: 70;
+      display: flex;
+      align-items: flex-end;
+    }
+    .wx-sheet {
+      width: 100%;
+      max-height: 86%;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 22px 22px 0 0;
+      padding: 18px 18px 22px;
+      box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.22);
+    }
+    .wx-sheet-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f0ebe3;
+      margin-bottom: 14px;
+    }
+    .wx-sheet-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #f3dec1;
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .avatar-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .avatar-opt {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      background: #f2ece3;
+    }
+    .avatar-opt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-opt.active { border-color: #07c160; box-shadow: 0 0 0 2px rgba(7, 193, 96, 0.22); }
+    .btn-wx-green {
+      width: 100%;
+      border: 0;
+      background: #07c160;
+      color: #fff;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-wx-muted {
+      width: 100%;
+      border: 1px solid #dfd8cd;
+      background: #faf8f5;
+      color: var(--ink-sub);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-wx-skip {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 8px 10px 2px;
+      font-size: 12.5px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 14, 12, 0.95);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox-top {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      font-size: 13.5px;
+    }
+    .lightbox img { max-width: 95vw; max-height: 75vh; object-fit: contain; border-radius: 6px; }
+    .lightbox-cap { color: rgba(255, 255, 255, 0.85); margin-top: 12px; font-size: 13.5px; text-align: center; }
+    .lightbox-nav { margin-top: 16px; display: flex; gap: 12px; }
+    .lightbox button {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .wx-toast {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(31, 29, 27, 0.9);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      z-index: 80;
+      pointer-events: none;
+      text-align: center;
+      max-width: 280px;
+    }
+
+    @media (max-width: 520px) {
+      body { background: var(--canvas); }
+      .stage { padding: 0; gap: 0; }
+      .stage-bar { display: none; }
+      .phone {
+        width: 100vw;
+        height: 100vh;
+        max-height: 100vh;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="stage-bar">
+      <div class="stage-pill">
+        <span class="stage-dot"></span>
+        <span>婚庆摄影工作室 · 小程序 H5 实时版</span>
+      </div>
+      <div class="stage-btns">
+        <button class="stage-btn" id="syncBtn">刷新同步</button>
+        <a class="stage-btn dark" href="http://103.171.35.7:18680/" target="_blank">打开管理后台 ↗</a>
+      </div>
+    </div>
+
+    <div class="phone">
+      <header class="wx-nav">
+        <div class="wx-nav-left">
+          <button id="backBtn" class="wx-back hidden">‹ 返回</button>
+        </div>
+        <div id="navTitle" class="wx-title">屿光影像</div>
+        <div class="wx-capsule">
+          <span>···</span>
+          <span class="wx-cap-sep"></span>
+          <span>◎</span>
+        </div>
+      </header>
+
+      <main id="wxBody" class="wx-body">
+        <div style="text-align:center;padding:80px 20px;color:var(--ink-muted)">正在加载工作室画廊...</div>
+      </main>
+
+      <div id="stickySlot"></div>
+
+      <nav id="wxTabbar" class="wx-tabbar">
+        <button class="wx-tab active" data-tab="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+          <span>首页</span>
+        </button>
+        <button class="wx-tab" data-tab="works">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>客片</span>
+        </button>
+        <button class="wx-tab" data-tab="packages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>套系</span>
+        </button>
+        <button class="wx-tab" data-tab="booking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>预约</span>
+        </button>
+        <button class="wx-tab" data-tab="mine">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>我的</span>
+        </button>
+      </nav>
+
+      <div id="wxSheetSlot"></div>
+      <div id="wxToast" class="wx-toast hidden"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden">
+    <div class="lightbox-top">
+      <span id="lbCounter">1 / 1</span>
+      <button id="lbClose">关闭预览</button>
+    </div>
+    <img id="lbImg" src="" alt="">
+    <div id="lbCap" class="lightbox-cap"></div>
+    <div class="lightbox-nav">
+      <button id="lbPrev">← 上一张</button>
+      <button id="lbNext">下一张 →</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const API_BASE = (new URLSearchParams(window.location.search).get('api') || 'http://103.171.35.7:18680').replace(/\/+$/, '');
+      const apiUrl = (path) => `${API_BASE}${path}`;
+
+      const CUST_TOKEN_KEY = 'photo_h5_cust_token';
+      const CUST_OPENID_KEY = 'photo_h5_cust_openid';
+      const CUST_INFO_KEY = 'photo_h5_cust_info';
+
+      function loadCachedCustomer() {
+        try { return JSON.parse(localStorage.getItem(CUST_INFO_KEY) || 'null'); } catch { return null; }
+      }
+
+      const urlRefCode = new URLSearchParams(window.location.search).get('ref') || '';
+
+      const state = {
+        view: 'home', // 'home' | 'works' | 'packages' | 'booking' | 'mine' | 'work-detail' | 'pkg-detail'
+        prevTab: 'home',
+        data: null,
+        bannerIdx: 0,
+        bannerTimer: null,
+        workQuery: '',
+        workCat: '全部',
+        workStyle: '全部',
+        pkgCat: '全部',
+        currentWork: null,
+        currentPkg: null,
+        bookingPreset: { serviceType: '婚礼跟拍', packageId: 0, packageName: '', notes: '', referralCode: urlRefCode.toUpperCase() },
+        bookingSuccess: null,
+        bookingSkipPrefill: false,
+        customerToken: localStorage.getItem(CUST_TOKEN_KEY) || '',
+        customer: loadCachedCustomer(),
+        customerBookings: [],
+        lbImages: [],
+        lbIdx: 0,
+      };
+
+      function getOrCreateH5OpenID() {
+        let oid = localStorage.getItem(CUST_OPENID_KEY);
+        if (!oid) {
+          oid = 'wx_h5_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+          localStorage.setItem(CUST_OPENID_KEY, oid);
+        }
+        return oid;
+      }
+
+      function saveCustomerSession(token, customer, bookings) {
+        state.customerToken = token || '';
+        state.customer = customer || null;
+        if (Array.isArray(bookings)) state.customerBookings = bookings;
+        if (token) localStorage.setItem(CUST_TOKEN_KEY, token);
+        else localStorage.removeItem(CUST_TOKEN_KEY);
+        if (customer) localStorage.setItem(CUST_INFO_KEY, JSON.stringify(customer));
+        else localStorage.removeItem(CUST_INFO_KEY);
+        if (customer && customer.openId) localStorage.setItem(CUST_OPENID_KEY, customer.openId);
+      }
+
+      function clearCustomerSession() {
+        saveCustomerSession('', null, []);
+        state.bookingSkipPrefill = false;
+      }
+
+      async function fetchCustomerMe(silent = true) {
+        if (!state.customerToken) return null;
+        try {
+          const res = await fetch(apiUrl('/api/public/customer/me'), {
+            headers: { Authorization: `Bearer ${state.customerToken}` },
+          });
+          const json = await res.json();
+          if (res.status === 401 || res.status === 404 || json.code !== 0) {
+            clearCustomerSession();
+            return null;
+          }
+          saveCustomerSession(state.customerToken, json.data.customer, json.data.bookings || []);
+          return json.data;
+        } catch (err) {
+          if (!silent) showToast('同步客户信息失败');
+          return null;
+        }
+      }
+
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        const el = $('#wxToast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
+      }
+
+      function copyText(text, msg = '已复制到剪贴板') {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(msg);
+        }
+      }
+
+      async function loadData(notify = false) {
+        try {
+          const [res] = await Promise.all([
+            fetch(apiUrl('/api/public/bootstrap')),
+            fetchCustomerMe(true),
+          ]);
+          const json = await res.json();
+          if (json.code !== 0) throw new Error(json.message || '加载失败');
+          state.data = json.data;
+          render();
+          if (notify) showToast('已同步后台最新内容');
+        } catch (err) {
+          $('#wxBody').innerHTML = `<div style="text-align:center;padding:80px 20px;color:#b42c22">加载失败：${esc(err.message)}</div>`;
+        }
+      }
+
+      function setChrome({ title, showBack = false, showTabbar = true, stickyHTML = '' }) {
+        $('#navTitle').textContent = title;
+        $('#backBtn').classList.toggle('hidden', !showBack);
+        $('#wxTabbar').classList.toggle('hidden', !showTabbar);
+        $('#stickySlot').innerHTML = stickyHTML;
+        $('#wxBody').scrollTop = 0;
+        $$('.wx-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.view));
+      }
+
+      function goTab(tab) {
+        clearInterval(state.bannerTimer);
+        state.view = tab;
+        state.prevTab = tab;
+        render();
+      }
+
+      async function openWorkDetail(id) {
+        clearInterval(state.bannerTimer);
+        state.prevTab = ['home', 'works', 'packages', 'booking', 'mine'].includes(state.view) ? state.view : state.prevTab;
+        state.view = 'work-detail';
+        setChrome({ title: '真实客片', showBack: true, showTabbar: false });
+        $('#wxBody').innerHTML = `<div style="text-align:center;padding:80px 20px;color:var(--ink-muted)">正在展开客片故事...</div>`;
+        try {
+          const res = await fetch(apiUrl(`/api/public/works/${id}`));
+          const json = await res.json();
+          if (json.code !== 0) throw new Error(json.message);
+          state.currentWork = json.data;
+          renderWorkDetail();
+        } catch (err) {
+          showToast(err.message);
+          goTab(state.prevTab);
+        }
+      }
+
+      async function openPackageDetail(id) {
+        clearInterval(state.bannerTimer);
+        state.prevTab = ['home', 'works', 'packages', 'booking', 'mine'].includes(state.view) ? state.view : state.prevTab;
+        state.view = 'pkg-detail';
+        setChrome({ title: '套系详情', showBack: true, showTabbar: false });
+        $('#wxBody').innerHTML = `<div style="text-align:center;padding:80px 20px;color:var(--ink-muted)">加载套系清单...</div>`;
+        try {
+          const res = await fetch(apiUrl(`/api/public/packages/${id}`));
+          const json = await res.json();
+          if (json.code !== 0) throw new Error(json.message);
+          state.currentPkg = json.data;
+          renderPackageDetail();
+        } catch (err) {
+          showToast(err.message);
+          goTab(state.prevTab);
+        }
+      }
+
+      function goBookingWithPreset(preset) {
+        state.bookingPreset = Object.assign({ serviceType: '婚礼跟拍', packageId: 0, packageName: '', notes: '', referralCode: urlRefCode.toUpperCase() }, preset || {});
+        state.bookingSuccess = null;
+        state.bookingSkipPrefill = false;
+        goTab('booking');
+      }
+
+      function render() {
+        if (!state.data) return;
+        switch (state.view) {
+          case 'home': renderHome(); break;
+          case 'works': renderWorks(); break;
+          case 'packages': renderPackages(); break;
+          case 'booking': renderBooking(); break;
+          case 'mine': renderMine(); break;
+          case 'work-detail': renderWorkDetail(); break;
+          case 'pkg-detail': renderPackageDetail(); break;
+        }
+      }
+
+      const ICON_SVG_MAP = {
+        heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+        video: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
+        flower: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+        camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+        sparkles: '<path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/>',
+        users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+        gift: '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
+        crown: '<path d="M2 18h20L20 7l-5 4-3-6-3 6-5-4-2 11z"/>',
+      };
+
+      // =====================================================================
+      // TAB 1: HOME
+      // =====================================================================
+      function renderHome() {
+        const d = state.data;
+        const banners = d.banners || [];
+        const works = (d.works || []).filter((w) => w.featured).slice(0, 4);
+        const pkgs = (d.packages || []).filter((p) => p.featured);
+        const reviews = d.reviews || [];
+        setChrome({ title: d.site?.siteName || '屿光影像', showBack: false, showTabbar: true });
+
+        const services = (d.serviceCategories || [])
+          .filter((c) => c.showOnHome)
+          .map((c) => ({
+            name: c.name,
+            en: c.englishName || 'SERVICE',
+            cat: c.name,
+            tab: c.targetTab || 'works',
+            icon: ICON_SVG_MAP[c.icon] || ICON_SVG_MAP.heart,
+          }));
+
+        $('#wxBody').innerHTML = `
+          ${banners.length ? `
+            <div class="hero-wrap">
+              <div class="hero-track" id="heroTrack">
+                ${banners.map((b) => `
+                  <div class="hero-slide" data-link-type="${esc(b.linkType)}" data-link-target="${esc(b.linkTarget)}">
+                    <img src="${esc(b.image)}" alt="">
+                    <div class="hero-scrim"></div>
+                    <div class="hero-copy">
+                      ${b.tag ? `<div class="hero-tag">${esc(b.tag)}</div>` : ''}
+                      <div class="hero-title">${esc(b.title)}</div>
+                      <div class="hero-sub">${esc(b.subtitle)}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="hero-dots" id="heroDots">
+                ${banners.map((_, i) => `<button class="hero-dot ${i === 0 ? 'active' : ''}" data-dot="${i}"></button>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="svc-grid">
+            ${services.map((s) => `
+              <div class="svc-item" data-svc-cat="${esc(s.cat)}" data-svc-tab="${esc(s.tab || 'works')}">
+                <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${s.icon}</svg></div>
+                <div class="svc-name">${s.name}</div>
+                <div class="svc-en">${s.en}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <section class="sec">
+            <div class="sec-head">
+              <div>
+                <div class="sec-eyebrow">REAL WEDDING</div>
+                <div class="sec-title">精选真实客片</div>
+              </div>
+              <button class="sec-more" id="homeAllWorksBtn">全部客片 ›</button>
+            </div>
+            <div class="grid-2">
+              ${works.map((w) => `
+                <div class="case-card" data-open-work="${w.id}">
+                  <div class="case-img-wrap">
+                    <img src="${esc(w.coverImage)}" alt="">
+                    ${w.isRealClient ? '<span class="case-real-badge">真实客片</span>' : ''}
+                    <span class="case-count">${(w.images || []).length}P</span>
+                  </div>
+                  <div class="case-body">
+                    <div class="case-title">${esc(w.title)}</div>
+                    <div class="case-venue">📍 ${esc(w.venue || w.location)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="sec">
+            <div class="sec-head">
+              <div>
+                <div class="sec-eyebrow">SIGNATURE PACKAGES</div>
+                <div class="sec-title">严选透明套系</div>
+              </div>
+              <button class="sec-more" id="homeAllPkgsBtn">全部报价 ›</button>
+            </div>
+            <div class="h-scroll">
+              ${pkgs.map((p) => `
+                <div class="pkg-mini" data-open-pkg="${p.id}">
+                  <div class="pkg-mini-cover">
+                    <img src="${esc(p.coverImage)}" alt="">
+                    ${p.badge ? `<span class="pkg-badge">${esc(p.badge)}</span>` : ''}
+                  </div>
+                  <div class="pkg-mini-body">
+                    <div class="pkg-mini-name">${esc(p.name)}</div>
+                    <div class="pkg-mini-meta">${esc(p.teamConfig)}</div>
+                    <div class="pkg-mini-meta">✓ ${esc((p.deliverables || [])[0] || '')}</div>
+                    <div class="pkg-price-row">
+                      <span class="pkg-price">¥${p.price}</span>
+                      <span class="pkg-unit">/${esc(p.unit)}</span>
+                      ${p.originalPrice > p.price ? `<span class="pkg-orig">¥${p.originalPrice}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          ${reviews.length ? `
+            <section class="sec">
+              <div class="sec-head">
+                <div>
+                  <div class="sec-eyebrow">LOVE NOTES</div>
+                  <div class="sec-title">新人真实口碑</div>
+                </div>
+              </div>
+              ${reviews.map((r) => `
+                <div class="rev-card">
+                  <div class="rev-top">
+                    <div>
+                      <div class="rev-couple">${esc(r.coupleName)}</div>
+                      <div class="rev-venue">${esc(r.venue)} · ${esc(r.serviceType)}</div>
+                    </div>
+                    <div class="rev-stars">${'★'.repeat(r.rating || 5)}</div>
+                  </div>
+                  <div class="rev-text">“${esc(r.content)}”</div>
+                </div>
+              `).join('')}
+            </section>
+          ` : ''}
+
+          <div class="cta-banner" id="homeCtaBanner">
+            <div>
+              <h4>查询 2026 黄金婚期档期</h4>
+              <p>获取同场地真实客片原图 & 1对1 拍摄方案</p>
+            </div>
+            <button class="cta-pill">免费查档</button>
+          </div>
+        `;
+
+        // Banner auto-play & click
+        if (banners.length > 0) {
+          const updateBanner = (idx) => {
+            state.bannerIdx = (idx + banners.length) % banners.length;
+            const tr = $('#heroTrack');
+            if (tr) tr.style.transform = `translateX(-${state.bannerIdx * 100}%)`;
+            $$('[data-dot]').forEach((d, i) => d.classList.toggle('active', i === state.bannerIdx));
+          };
+          state.bannerIdx = 0;
+          if (banners.length > 1) {
+            state.bannerTimer = setInterval(() => updateBanner(state.bannerIdx + 1), 4500);
+          }
+          $$('[data-dot]').forEach((dot) => {
+            dot.onclick = (e) => { e.stopPropagation(); updateBanner(Number(dot.dataset.dot)); };
+          });
+          $$('.hero-slide').forEach((s) => {
+            s.onclick = () => {
+              const t = s.dataset.linkType, id = Number(s.dataset.linkTarget);
+              if (t === 'work' && id) openWorkDetail(id);
+              else if (t === 'package' && id) openPackageDetail(id);
+              else if (t === 'booking') goBookingWithPreset({});
+            };
+          });
+        }
+
+        $$('[data-svc-cat]').forEach((el) => {
+          el.onclick = () => {
+            if (el.dataset.svcTab === 'packages') {
+              state.pkgCat = el.dataset.svcCat;
+              goTab('packages');
+            } else {
+              state.workCat = el.dataset.svcCat;
+              state.workStyle = '全部';
+              goTab('works');
+            }
+          };
+        });
+        $('#homeAllWorksBtn').onclick = () => { state.workCat = '全部'; state.workStyle = '全部'; goTab('works'); };
+        $('#homeAllPkgsBtn').onclick = () => { state.pkgCat = '全部'; goTab('packages'); };
+        $('#homeCtaBanner').onclick = () => goBookingWithPreset({});
+        $$('[data-open-work]').forEach((el) => { el.onclick = () => openWorkDetail(Number(el.dataset.openWork)); });
+        $$('[data-open-pkg]').forEach((el) => { el.onclick = () => openPackageDetail(Number(el.dataset.openPkg)); });
+      }
+
+      // =====================================================================
+      // TAB 2: WORKS GALLERY
+      // =====================================================================
+      function renderWorks() {
+        const d = state.data;
+        const cats = ['全部', ...(d.categories || [])];
+        let subList = d.styles || [];
+        if (state.workCat !== '全部') {
+          const parentObj = (d.serviceCategories || []).find((c) => c.name === state.workCat);
+          if (parentObj && Array.isArray(parentObj.children) && parentObj.children.length) {
+            subList = parentObj.children.map((sub) => sub.name);
+          } else {
+            subList = Array.from(new Set((d.works || []).filter((w) => w.category === state.workCat && w.style).map((w) => w.style)));
+          }
+        }
+        const styles = ['全部', ...subList];
+        if (!styles.includes(state.workStyle)) state.workStyle = '全部';
+        setChrome({ title: '真实客片库', showBack: false, showTabbar: true });
+
+        const q = state.workQuery.trim().toLowerCase();
+        const filtered = (d.works || []).filter((w) => {
+          if (state.workCat !== '全部' && w.category !== state.workCat) return false;
+          if (state.workStyle !== '全部' && w.style !== state.workStyle) return false;
+          if (q) {
+            const hay = `${w.title} ${w.venue} ${w.location} ${w.photographer} ${w.style} ${(w.tags || []).join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        $('#wxBody').innerHTML = `
+          <div class="search-wrap">
+            <div class="search-box">
+              <span style="color:var(--ink-muted)">🔍</span>
+              <input id="workSearchInp" type="text" placeholder="搜索酒店名称、子分类风格、摄影师..." value="${esc(state.workQuery)}">
+              ${state.workQuery ? `<button id="clearSearchBtn" style="border:0;background:transparent;color:var(--ink-muted);cursor:pointer">✕</button>` : ''}
+            </div>
+          </div>
+
+          <div class="pills-bar">
+            ${cats.map((c) => `<button class="pill ${state.workCat === c ? 'active' : ''}" data-wcat="${esc(c)}">${esc(c)}</button>`).join('')}
+          </div>
+
+          ${styles.length > 1 ? `
+            <div class="pills-bar" style="padding-top:0">
+              ${styles.map((s) => `<button class="pill pill-sm ${state.workStyle === s ? 'active' : ''}" data-wstyle="${esc(s)}">${esc(s)}</button>`).join('')}
+            </div>
+          ` : ''}
+
+          <div style="padding-bottom:18px">
+            ${filtered.length === 0 ? `<div style="text-align:center;padding:60px 20px;color:var(--ink-muted)">暂无符合条件的客片，试试切换筛选条件</div>` :
+              filtered.map((w) => `
+                <article class="work-large" data-open-work="${w.id}">
+                  <div class="work-large-img">
+                    <img src="${esc(w.coverImage)}" alt="">
+                    ${w.isRealClient ? '<span class="case-real-badge">真实客片</span>' : ''}
+                    <span class="case-count">${(w.images || []).length} 张 · ${w.views} 浏览</span>
+                  </div>
+                  <div class="work-large-body">
+                    <div class="work-large-title">${esc(w.title)}</div>
+                    <div class="work-large-meta">
+                      <span>📍 ${esc(w.venue || w.location)}</span>
+                      <span>📷 ${esc(w.photographer || '团队主拍')}</span>
+                      ${w.style ? `<span>✦ ${esc(w.style)}</span>` : ''}
+                    </div>
+                    <div class="work-large-desc">${esc(w.description)}</div>
+                  </div>
+                </article>
+              `).join('')}
+          </div>
+        `;
+
+        const inp = $('#workSearchInp');
+        inp.oninput = (e) => { state.workQuery = e.target.value; renderWorks(); $('#workSearchInp').focus(); };
+        if ($('#clearSearchBtn')) $('#clearSearchBtn').onclick = () => { state.workQuery = ''; renderWorks(); };
+        $$('[data-wcat]').forEach((b) => { b.onclick = () => { state.workCat = b.dataset.wcat; state.workStyle = '全部'; renderWorks(); }; });
+        $$('[data-wstyle]').forEach((b) => { b.onclick = () => { state.workStyle = b.dataset.wstyle; renderWorks(); }; });
+        $$('[data-open-work]').forEach((el) => { el.onclick = () => openWorkDetail(Number(el.dataset.openWork)); });
+      }
+
+      // =====================================================================
+      // WORK DETAIL PAGE
+      // =====================================================================
+      function renderWorkDetail() {
+        const w = state.currentWork;
+        const pkg = w.relatedPackage;
+        setChrome({
+          title: w.venue || '客片详情',
+          showBack: true,
+          showTabbar: false,
+          stickyHTML: `
+            <div class="sticky-bar">
+              <button class="btn-outline-gold" id="wdShareBtn">分享给伴侣</button>
+              <button class="btn-solid-ink" id="wdBookBtn">预约同款风格与档期</button>
+            </div>
+          `,
+        });
+
+        const imgs = w.images || [];
+        $('#wxBody').innerHTML = `
+          <img class="detail-hero" src="${esc(w.coverImage)}" alt="">
+          <div class="detail-pad">
+            <div style="display:flex;gap:6px;margin-bottom:8px">
+              ${w.isRealClient ? '<span class="spec-chip" style="background:var(--ink);color:#f3dfc1">真实客片</span>' : ''}
+              <span class="spec-chip">${esc(w.category)}</span>
+              ${w.style ? `<span class="spec-chip">${esc(w.style)}</span>` : ''}
+            </div>
+            <div class="detail-title">${esc(w.title)}</div>
+
+            <div class="meta-grid">
+              <div><div class="meta-k">拍摄场地 / 酒店</div><div class="meta-v">${esc(w.venue || w.location || '-')}</div></div>
+              <div><div class="meta-k">主拍摄影师</div><div class="meta-v">${esc(w.photographer || '团队主拍')}</div></div>
+              <div><div class="meta-k">拍摄日期</div><div class="meta-v">${esc(w.date || '-')}</div></div>
+              <div><div class="meta-k">客片热度</div><div class="meta-v">${w.views || 0} 次浏览 · ${imgs.length} 张精选</div></div>
+            </div>
+
+            ${w.description ? `<div class="story-quote">${esc(w.description)}</div>` : ''}
+
+            ${imgs.map((img, idx) => `
+              <div class="gallery-card">
+                <img src="${esc(img.url)}" alt="" data-lb-idx="${idx}">
+                ${img.desc ? `<div class="gallery-cap">${esc(img.desc)}</div>` : ''}
+              </div>
+            `).join('')}
+
+            ${pkg ? `
+              <div class="linked-pkg" id="wdOpenLinkedPkg">
+                <div>
+                  <div style="font-size:11px;color:var(--gold-dark);font-weight:600">同款拍摄套系</div>
+                  <div style="font-weight:600;font-size:14.5px;margin-top:2px">${esc(pkg.name)}</div>
+                  <div style="font-size:12px;color:var(--ink-sub);margin-top:2px">${esc(pkg.teamConfig)}</div>
+                </div>
+                <div style="text-align:right">
+                  <div class="pkg-price" style="font-size:18px">¥${pkg.price}</div>
+                  <div style="font-size:11px;color:var(--gold-dark)">查看清单 ›</div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        $$('[data-lb-idx]').forEach((img) => { img.onclick = () => openLightbox(imgs, Number(img.dataset.lbIdx)); });
+        if ($('#wdOpenLinkedPkg')) $('#wdOpenLinkedPkg').onclick = () => openPackageDetail(pkg.id);
+        $('#wdShareBtn').onclick = () => copyText(window.location.href, '已复制客片链接，可转发给伴侣');
+        $('#wdBookBtn').onclick = () => goBookingWithPreset({
+          serviceType: w.category || '婚礼跟拍',
+          packageId: pkg ? pkg.id : 0,
+          packageName: pkg ? pkg.name : '',
+          notes: `很喜欢客片《${w.title}》的风格，想咨询同款档期。`,
+        });
+      }
+
+      // =====================================================================
+      // TAB 3: PACKAGES
+      // =====================================================================
+      function renderPackages() {
+        const d = state.data;
+        const cats = ['全部', ...(d.packageCategories || [])];
+        const list = (d.packages || []).filter((p) => state.pkgCat === '全部' || p.category === state.pkgCat);
+        setChrome({ title: '套系报价', showBack: false, showTabbar: true });
+
+        $('#wxBody').innerHTML = `
+          <div style="padding:14px 16px 4px">
+            <div class="sec-eyebrow">TRANSPARENT PRICING</div>
+            <div class="sec-title">明码标价 · 拒绝隐形消费</div>
+          </div>
+
+          <div class="pills-bar">
+            ${cats.map((c) => `<button class="pill ${state.pkgCat === c ? 'active' : ''}" data-pcat="${esc(c)}">${esc(c)}</button>`).join('')}
+          </div>
+
+          <div style="padding-bottom:18px">
+            ${list.map((p) => `
+              <article class="pkg-full" data-open-pkg="${p.id}">
+                <div class="pkg-full-head">
+                  <img src="${esc(p.coverImage)}" alt="">
+                  ${p.badge ? `<span class="pkg-badge">${esc(p.badge)}</span>` : ''}
+                </div>
+                <div class="pkg-full-body">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+                    <div style="font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.35">${esc(p.name)}</div>
+                    <div style="text-align:right;flex-shrink:0">
+                      <span class="pkg-price">¥${p.price}</span><span class="pkg-unit">/${esc(p.unit)}</span>
+                      ${p.originalPrice > p.price ? `<div class="pkg-orig">原价 ¥${p.originalPrice}</div>` : ''}
+                    </div>
+                  </div>
+                  <div class="pkg-spec-chips">
+                    <span class="spec-chip">${esc(p.teamConfig)}</span>
+                    <span class="spec-chip">${esc(p.duration)}</span>
+                  </div>
+                  <div style="font-size:12.5px;color:var(--ink-sub);line-height:1.55">${esc(p.summary)}</div>
+                  <ul class="deliv-list">
+                    ${(p.deliverables || []).slice(0, 3).map((item) => `<li><span class="deliv-check">✓</span><span>${esc(item)}</span></li>`).join('')}
+                  </ul>
+                  <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--gold-dark);font-weight:500">
+                    <span>含 ${(p.deliverables || []).length} 项交付 + ${(p.gifts || []).length} 项礼遇</span>
+                    <span>查看完整详情与流程 ›</span>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+
+        $$('[data-pcat]').forEach((b) => { b.onclick = () => { state.pkgCat = b.dataset.pcat; renderPackages(); }; });
+        $$('[data-open-pkg]').forEach((el) => { el.onclick = () => openPackageDetail(Number(el.dataset.openPkg)); });
+      }
+
+      // =====================================================================
+      // PACKAGE DETAIL PAGE
+      // =====================================================================
+      function renderPackageDetail() {
+        const { package: p, processSteps = [], faq = [] } = state.currentPkg;
+        const wechat = state.data?.about?.wechat || '';
+        setChrome({
+          title: p.category || '套系详情',
+          showBack: true,
+          showTabbar: false,
+          stickyHTML: `
+            <div class="sticky-bar">
+              <button class="btn-outline-gold" id="pdWxBtn">复制顾问微信</button>
+              <button class="btn-solid-ink" id="pdBookBtn">立即预约该套系档期</button>
+            </div>
+          `,
+        });
+
+        $('#wxBody').innerHTML = `
+          <img class="detail-hero" style="height:220px" src="${esc(p.coverImage)}" alt="">
+          <div class="detail-pad">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px">
+              <div>
+                <span class="pkg-price" style="font-size:26px">¥${p.price}</span>
+                <span class="pkg-unit">/${esc(p.unit)}</span>
+                ${p.originalPrice > p.price ? `<span class="pkg-orig" style="margin-left:6px">¥${p.originalPrice}</span>` : ''}
+              </div>
+              ${p.badge ? `<span class="spec-chip" style="background:var(--gold);color:#fff">${esc(p.badge)}</span>` : ''}
+            </div>
+            <div class="detail-title">${esc(p.name)}</div>
+            <div style="font-size:13px;color:var(--ink-sub);margin-top:6px;line-height:1.65">${esc(p.summary)}</div>
+
+            <div class="meta-grid">
+              <div><div class="meta-k">人员与机位配置</div><div class="meta-v">${esc(p.teamConfig)}</div></div>
+              <div><div class="meta-k">服务时长</div><div class="meta-v">${esc(p.duration)}</div></div>
+            </div>
+
+            <div class="card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:14px">
+              <div style="font-weight:600;font-size:14.5px;margin-bottom:8px">✦ 交付标准与服务清单</div>
+              <ul class="deliv-list">
+                ${(p.deliverables || []).map((item) => `<li><span class="deliv-check">✓</span><span>${esc(item)}</span></li>`).join('')}
+              </ul>
+            </div>
+
+            ${(p.gifts || []).length ? `
+              <div class="card" style="background:var(--gold-soft);border:1px solid #e6d6c1;border-radius:14px;padding:15px;margin-bottom:18px">
+                <div style="font-weight:600;font-size:14.5px;color:var(--gold-dark);margin-bottom:8px">🎁 预订专属礼遇与保障</div>
+                <ul class="deliv-list">
+                  ${p.gifts.map((item) => `<li><span class="deliv-check">✦</span><span>${esc(item)}</span></li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+
+            ${processSteps.length ? `
+              <div style="margin-bottom:18px">
+                <div class="sec-eyebrow">WORKFLOW</div>
+                <div class="sec-title" style="font-size:17px;margin-bottom:10px">标准化服务流程</div>
+                <div class="timeline">
+                  ${processSteps.map((s) => `
+                    <div class="tl-item">
+                      <div class="tl-num">${esc(s.step)}</div>
+                      <div>
+                        <div style="font-weight:600;font-size:13.5px">${esc(s.title)}</div>
+                        <div style="font-size:12px;color:var(--ink-sub);margin-top:2px;line-height:1.6">${esc(s.desc)}</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${faq.length ? `
+              <div>
+                <div class="sec-eyebrow">Q & A</div>
+                <div class="sec-title" style="font-size:17px;margin-bottom:10px">新人常见问题</div>
+                ${faq.map((item, i) => `
+                  <div class="faq-item">
+                    <button class="faq-q" data-faq="${i}"><span>${esc(item.question)}</span><span>+</span></button>
+                    <div class="faq-a ${i === 0 ? '' : 'hidden'}" id="faq-a-${i}">${esc(item.answer)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        $$('[data-faq]').forEach((b) => {
+          b.onclick = () => $(`#faq-a-${b.dataset.faq}`).classList.toggle('hidden');
+        });
+        $('#pdWxBtn').onclick = () => copyText(wechat, `已复制顾问微信：${wechat}`);
+        $('#pdBookBtn').onclick = () => goBookingWithPreset({
+          serviceType: p.category || '婚礼跟拍',
+          packageId: p.id,
+          packageName: p.name,
+          notes: `想查询《${p.name}》（¥${p.price}）的档期情况。`,
+        });
+      }
+
+      // =====================================================================
+      // TAB 4: BOOKING & STUDIO PROFILE
+      // =====================================================================
+      function renderBooking() {
+        const d = state.data;
+        const about = d.about || {};
+        const team = d.team || [];
+        const pkgs = d.packages || [];
+        const pre = state.bookingPreset;
+        const cust = state.customer;
+        const canPrefill = Boolean(cust && !state.bookingSkipPrefill);
+        const prefillName = canPrefill && cust.authStatus === 'authorized' ? (cust.nickname || '') : '';
+        const prefillPhone = canPrefill ? (cust.phone || '') : '';
+        const hasPrefilledAny = Boolean(prefillName || prefillPhone);
+
+        setChrome({ title: '档期预约 · 工作室', showBack: false, showTabbar: true });
+
+        $('#wxBody').innerHTML = `
+          <div style="background:linear-gradient(135deg,#25221e 0%,#3c3229 100%);color:#f7eee3;padding:22px 18px 20px">
+            <div style="font-size:10px;letter-spacing:0.18em;color:#d6b186">SCHEDULE INQUIRY</div>
+            <div style="font-family:var(--serif);font-size:21px;font-weight:600;margin-top:4px">在线查询您的婚期档期</div>
+            <div style="font-size:12.5px;color:rgba(247,238,227,0.78);margin-top:4px">提交后 30 分钟内由专属顾问一对一微信回复档期与完整客片</div>
+          </div>
+
+          <div class="booking-card">
+            ${state.bookingSuccess ? `
+              <div style="text-align:center;padding:14px 6px">
+                <div style="width:52px;height:52px;border-radius:50%;background:#e8f7f0;color:#1f845a;display:grid;place-items:center;margin:0 auto 10px;font-size:24px">✓</div>
+                <div style="font-family:var(--serif);font-size:18px;font-weight:600">预约档期已提交</div>
+                <div style="font-size:12.5px;color:var(--ink-sub);margin:6px 0 14px;line-height:1.65">
+                  预约单号 <strong>#${state.bookingSuccess.id}</strong> 已同步至工作室管理后台${state.bookingSuccess.customerId ? '并关联到您的微信账号' : ''}。<br>
+                  您也可以直接复制顾问微信 <strong>${esc(about.wechat)}</strong> 加速沟通。
+                </div>
+                <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+                  ${cust ? '<button class="btn-outline-gold" id="bkGoMineBtn">查看我的预约</button>' : ''}
+                  <button class="btn-outline-gold" id="bkCopyWxNow">复制顾问微信</button>
+                  <button class="btn-solid-ink" style="flex:0 1 auto" id="bkResetBtn">再填一条</button>
+                </div>
+              </div>
+            ` : `
+              ${cust ? `
+                <div class="prefill-bar">
+                  <div>
+                    ${hasPrefilledAny
+                      ? `已为您自动填入 <strong>${esc(cust.nickname)}</strong> 的微信信息，所有栏位仍可直接手动修改`
+                      : `当前已登录（<strong>${esc(cust.nickname)}</strong>），提交后将自动关联您的账号`}
+                  </div>
+                  ${hasPrefilledAny
+                    ? '<button type="button" class="prefill-btn" id="bkClearPrefillBtn">清空重填</button>'
+                    : (state.bookingSkipPrefill
+                        ? '<button type="button" class="prefill-btn" id="bkRestorePrefillBtn">重新自动填充</button>'
+                        : '<button type="button" class="prefill-btn" id="bkEditProfileBtn">补充资料</button>')}
+                </div>
+              ` : `
+                <div class="prefill-bar">
+                  <div>微信登录后可<strong>自动填表</strong>并查看预约进度（也可免登录直接提交）</div>
+                  <button type="button" class="prefill-btn" id="bkQuickLoginBtn">微信登录</button>
+                </div>
+              `}
+              <form id="bookingForm">
+                <div class="b-grid-2">
+                  <div class="b-field"><label>您的称呼 *</label><input id="bfName" type="text" placeholder="如：林小姐 / 陈先生" value="${esc(prefillName)}" required></div>
+                  <div class="b-field"><label>手机号码 *</label><input id="bfPhone" type="tel" placeholder="方便顾问联系" value="${esc(prefillPhone)}" required></div>
+                </div>
+                <div class="b-grid-2">
+                  <div class="b-field"><label>预计婚期 / 拍摄日</label><input id="bfDate" type="date"></div>
+                  <div class="b-field">
+                    <label>咨询业务</label>
+                    <select id="bfService">
+                      ${((d.serviceCategories && d.serviceCategories.length) ? d.serviceCategories.map((c) => c.name) : ['婚礼跟拍', '影像全包', '婚纱旅拍', '领证纪实', '订婚回门']).map((s) => `<option value="${esc(s)}" ${pre.serviceType === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <div class="b-field">
+                  <label>预算区间</label>
+                  <select id="bfBudget">
+                    <option value="3000元以内">3000元以内</option>
+                    <option value="3000-6000元">3000-6000元</option>
+                    <option value="6000-10000元" selected>6000-10000元</option>
+                    <option value="10000-15000元">10000-15000元</option>
+                    <option value="15000元以上">15000元以上</option>
+                  </select>
+                </div>
+                <div class="b-field">
+                  <label>意向套系（选填）</label>
+                  <select id="bfPkg">
+                    <option value="0">暂不确定，需要顾问推荐</option>
+                    ${pkgs.map((p) => `<option value="${p.id}" data-name="${esc(p.name)}" ${pre.packageId === p.id ? 'selected' : ''}>${esc(p.name)}（¥${p.price}）</option>`).join('')}
+                  </select>
+                </div>
+                <div class="b-field"><label>婚礼城市 / 酒店场地</label><input id="bfVenue" type="text" placeholder="如：上海 · 浦东香格里拉"></div>
+                <div class="b-field"><label>顾问 / 摄影师推荐码（选填）</label><input id="bfRefCode" type="text" placeholder="如有专属推荐码可填写，如 LS888" value="${esc(pre.referralCode || '')}" style="text-transform:uppercase"></div>
+                <div class="b-field"><label>需求备注</label><textarea id="bfNotes" rows="2" placeholder="如：想指定总监档期、双机位、或想看同酒店客片">${esc(pre.notes || '')}</textarea></div>
+                <button type="submit" id="bfSubmitBtn" class="btn-solid-ink" style="width:100%;padding:12px">立即提交查档期</button>
+              </form>
+            `}
+          </div>
+
+          ${team.length ? `
+            <section class="sec" style="padding-top:10px">
+              <div class="sec-head">
+                <div>
+                  <div class="sec-eyebrow">OUR PHOTOGRAPHERS</div>
+                  <div class="sec-title">核心影像团队</div>
+                </div>
+              </div>
+              <div class="h-scroll">
+                ${team.map((m) => `
+                  <div class="team-card">
+                    <div class="team-head">
+                      <img class="team-avatar" src="${esc(m.avatar)}" alt="">
+                      <div>
+                        <div class="team-name">${esc(m.name)}</div>
+                        <div class="team-role">${esc(m.role)}</div>
+                      </div>
+                    </div>
+                    <div style="font-size:11px;color:var(--ink-muted);margin-bottom:6px">${esc(m.experience)}</div>
+                    <div class="team-bio">${esc(m.bio)}</div>
+                    <div class="pkg-spec-chips" style="margin-bottom:0">
+                      ${(m.styles || []).map((s) => `<span class="spec-chip">${esc(s)}</span>`).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <section class="sec" style="padding-top:14px">
+            <div class="sec-eyebrow">ABOUT STUDIO</div>
+            <div class="sec-title" style="margin-bottom:10px">${esc(about.name || '关于工作室')}</div>
+          </section>
+
+          <div class="contact-card">
+            <div style="font-size:13px;color:var(--ink-sub);line-height:1.75;margin-bottom:12px">${esc(about.aboutMe)}</div>
+            <div class="story-quote" style="margin-bottom:12px;font-size:12.5px">${esc(about.philosophy)}</div>
+            ${about.wechat ? `<div class="c-row" data-cp="${esc(about.wechat)}"><span style="color:var(--ink-muted)">预约微信</span><span><strong>${esc(about.wechat)}</strong> <span style="color:var(--gold-dark);font-size:11.5px;margin-left:4px">复制</span></span></div>` : ''}
+            ${about.phone ? `<div class="c-row" data-cp="${esc(about.phone)}"><span style="color:var(--ink-muted)">联系电话</span><span>${esc(about.phone)} <span style="color:var(--gold-dark);font-size:11.5px;margin-left:4px">复制</span></span></div>` : ''}
+            ${about.address ? `<div class="c-row" data-cp="${esc(about.address)}"><span style="color:var(--ink-muted)">门店地址</span><span style="text-align:right;max-width:230px">${esc(about.address)}</span></div>` : ''}
+            ${about.businessHours ? `<div class="c-row"><span style="color:var(--ink-muted)">营业时间</span><span style="text-align:right;max-width:230px;font-size:12px">${esc(about.businessHours)}</span></div>` : ''}
+          </div>
+          <div style="text-align:center;font-size:11.5px;color:var(--ink-muted);padding-bottom:24px">${esc(about.copyright || '')}</div>
+        `;
+
+        if ($('#bkQuickLoginBtn')) $('#bkQuickLoginBtn').onclick = () => openWxAuthSheet(() => { state.bookingSkipPrefill = false; renderBooking(); });
+        if ($('#bkClearPrefillBtn')) $('#bkClearPrefillBtn').onclick = () => { state.bookingSkipPrefill = true; renderBooking(); };
+        if ($('#bkRestorePrefillBtn')) $('#bkRestorePrefillBtn').onclick = () => { state.bookingSkipPrefill = false; renderBooking(); };
+        if ($('#bkEditProfileBtn')) $('#bkEditProfileBtn').onclick = () => openEditProfileSheet(() => { state.bookingSkipPrefill = false; renderBooking(); });
+
+        if ($('#bookingForm')) {
+          $('#bookingForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = $('#bfSubmitBtn');
+            const pkgSel = $('#bfPkg');
+            const selectedOpt = pkgSel.options[pkgSel.selectedIndex];
+            const payload = {
+              name: $('#bfName').value.trim(),
+              weddingDate: $('#bfDate').value,
+              phone: $('#bfPhone').value.trim(),
+              serviceType: $('#bfService').value,
+              budget: $('#bfBudget').value,
+              packageId: parseInt(pkgSel.value, 10) || 0,
+              packageName: selectedOpt?.dataset?.name || '',
+              venue: $('#bfVenue').value.trim(),
+              referralCode: $('#bfRefCode').value.trim().toUpperCase(),
+              notes: $('#bfNotes').value.trim(),
+              source: 'h5',
+            };
+            btn.disabled = true;
+            btn.textContent = '提交中...';
+            try {
+              const headers = { 'Content-Type': 'application/json' };
+              if (state.customerToken) headers.Authorization = `Bearer ${state.customerToken}`;
+              const res = await fetch(apiUrl('/api/public/bookings'), {
+                method: 'POST',
+                headers,
+                body: JSON.stringify(payload),
+              });
+              const json = await res.json();
+              if (json.code !== 0) throw new Error(json.message || '提交失败');
+              state.bookingSuccess = json.data;
+              if (state.customerToken) fetchCustomerMe(true);
+              showToast('预约提交成功！');
+              renderBooking();
+            } catch (err) {
+              showToast(err.message);
+              btn.disabled = false;
+              btn.textContent = '立即提交查档期';
+            }
+          };
+        }
+        if ($('#bkGoMineBtn')) $('#bkGoMineBtn').onclick = () => goTab('mine');
+        if ($('#bkCopyWxNow')) $('#bkCopyWxNow').onclick = () => copyText(about.wechat, `已复制微信号：${about.wechat}`);
+        if ($('#bkResetBtn')) $('#bkResetBtn').onclick = () => { state.bookingSuccess = null; renderBooking(); };
+        $$('[data-cp]').forEach((row) => { row.onclick = () => copyText(row.dataset.cp); });
+      }
+
+      // =====================================================================
+      // TAB 5: PERSONAL CENTER (OPTIONAL WECHAT LOGIN & MY BOOKINGS)
+      // =====================================================================
+      const BK_STATUS_MAP = {
+        pending: ['待联系', 'bk-status-pending'],
+        contacted: ['沟通跟进中', 'bk-status-contacted'],
+        quoted: ['已出方案', 'bk-status-quoted'],
+        locked: ['已定档', 'bk-status-locked'],
+        shooting: ['拍摄/修图中', 'bk-status-shooting'],
+        completed: ['已完单交付', 'bk-status-completed'],
+        closed: ['已关闭', 'bk-status-closed'],
+      };
+
+      async function renderMine() {
+        const d = state.data;
+        const about = d.about || {};
+        setChrome({ title: '个人中心', showBack: false, showTabbar: true });
+        if (state.customerToken) {
+          await fetchCustomerMe(true);
+        }
+        const cust = state.customer;
+        const bookings = state.customerBookings || [];
+
+        $('#wxBody').innerHTML = `
+          <div class="mine-hero">
+            <div class="mine-avatar">
+              ${cust && cust.avatar ? `<img src="${esc(cust.avatar)}" alt="">` : (cust ? esc((cust.nickname || '客')[0]) : '♡')}
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="font-family:var(--serif);font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+                ${cust ? esc(cust.nickname) : '未登录 · 游客模式'}
+              </div>
+              ${cust ? `
+                <div class="mine-badge ${cust.authStatus === 'authorized' ? 'ok' : ''}">
+                  ${cust.authStatus === 'authorized' ? '✓ 已授权微信信息' : '仅登录 · 未授权微信资料'}
+                </div>
+              ` : `
+                <div style="font-size:12px;color:rgba(248,239,228,0.75);margin-top:4px">登录后可自动填写预约信息并追踪档期进度</div>
+              `}
+            </div>
+          </div>
+
+          ${!cust ? `
+            <div class="mine-card">
+              <div style="font-weight:600;font-size:15px;margin-bottom:6px">微信快捷登录（自愿选择）</div>
+              <div style="font-size:12.5px;color:var(--ink-sub);line-height:1.7">
+                您可以授权微信头像、昵称及手机号，预约查档时将自动<strong>填充表单</strong>并关联您的预约记录；也可以<strong>暂不登录</strong>，完全不影响正常浏览客片与提交预约。
+              </div>
+              <div class="mine-actions">
+                <button class="btn-wx-green" id="mineLoginBtn">微信一键登录</button>
+              </div>
+              <button class="btn-wx-skip" id="mineGuestBookBtn">暂不登录，直接以游客身份预约档期 ›</button>
+            </div>
+          ` : `
+            <div class="mine-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <div style="font-weight:600;font-size:14.5px">我的个人资料</div>
+                <span style="font-size:11.5px;color:var(--ink-muted)">客户ID #${cust.id}</span>
+              </div>
+              <div class="c-row"><span style="color:var(--ink-muted)">微信昵称</span><span>${esc(cust.nickname)}</span></div>
+              <div class="c-row"><span style="color:var(--ink-muted)">手机号</span><span>${esc(cust.phone || '未填写')}</span></div>
+              <div class="c-row"><span style="color:var(--ink-muted)">所在地区</span><span>${esc(cust.city || '未填写')}</span></div>
+              <div class="mine-actions">
+                <button class="btn-outline-gold" style="flex:1;padding:9px 12px" id="mineEditBtn">${cust.authStatus === 'authorized' ? '编辑资料' : '补充授权资料'}</button>
+                <button class="btn-wx-muted" style="flex:0 0 auto;width:auto;margin-top:0;padding:9px 14px" id="mineLogoutBtn">退出登录</button>
+              </div>
+            </div>
+
+            <div class="mine-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <div style="font-weight:600;font-size:14.5px">我的预约记录 (${bookings.length})</div>
+                <button class="prefill-btn" id="mineNewBookBtn">+ 预约档期</button>
+              </div>
+              ${bookings.length === 0 ? `
+                <div style="text-align:center;padding:24px 10px;color:var(--ink-muted);font-size:12.5px">
+                  您还没有提交过档期预约，点击右上角可快速预约（将自动填充您的已存信息）
+                </div>
+              ` : bookings.map((b) => {
+                const st = BK_STATUS_MAP[b.status] || ['处理中', 'bk-status-pending'];
+                return `
+                  <div class="mine-bk-item">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                      <strong style="font-size:13.5px">${esc(b.serviceType || '婚礼跟拍')}</strong>
+                      <span class="bk-status-pill ${st[1]}">${st[0]}</span>
+                    </div>
+                    <div style="font-size:12px;color:var(--ink-sub);line-height:1.65">
+                      <div>称呼：${esc(b.name)} ${b.phone ? '· ' + esc(b.phone) : ''}</div>
+                      ${b.weddingDate ? `<div>预计婚期：${esc(b.weddingDate)}</div>` : ''}
+                      ${b.packageName ? `<div>意向套系：${esc(b.packageName)}</div>` : ''}
+                      ${b.venue ? `<div>婚礼场地：${esc(b.venue)}</div>` : ''}
+                      ${b.assigneeName ? `<div>专属跟进顾问：${esc(b.assigneeName)}</div>` : ''}
+                      ${(b.clientMessage || b.adminRemark) ? `<div style="margin-top:5px;padding:6px 8px;background:#fff;border-radius:7px;color:var(--gold-dark)">进度反馈：${esc(b.clientMessage || b.adminRemark)}</div>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+
+          <div class="mine-card">
+            <div style="font-weight:600;font-size:14px;margin-bottom:6px">工作室顾问直连</div>
+            ${about.wechat ? `<div class="c-row" data-cp="${esc(about.wechat)}"><span style="color:var(--ink-muted)">预约微信</span><span><strong>${esc(about.wechat)}</strong> <span style="color:var(--gold-dark);font-size:11.5px;margin-left:4px">复制</span></span></div>` : ''}
+            ${about.phone ? `<div class="c-row" data-cp="${esc(about.phone)}"><span style="color:var(--ink-muted)">咨询电话</span><span>${esc(about.phone)}</span></div>` : ''}
+          </div>
+          <div style="height:18px"></div>
+        `;
+
+        if ($('#mineLoginBtn')) $('#mineLoginBtn').onclick = () => openWxAuthSheet(() => renderMine());
+        if ($('#mineGuestBookBtn')) $('#mineGuestBookBtn').onclick = () => goTab('booking');
+        if ($('#mineEditBtn')) $('#mineEditBtn').onclick = () => openEditProfileSheet(() => renderMine());
+        if ($('#mineNewBookBtn')) $('#mineNewBookBtn').onclick = () => { state.bookingSkipPrefill = false; goTab('booking'); };
+        if ($('#mineLogoutBtn')) {
+          $('#mineLogoutBtn').onclick = () => {
+            clearCustomerSession();
+            showToast('已退出登录，恢复游客模式');
+            renderMine();
+          };
+        }
+        $$('[data-cp]').forEach((row) => { row.onclick = () => copyText(row.dataset.cp); });
+      }
+
+      function getPresetAvatars() {
+        const d = state.data || {};
+        const list = [];
+        (d.works || []).slice(0, 4).forEach((w) => { if (w.coverImage) list.push(w.coverImage); });
+        (d.team || []).forEach((m) => { if (m.avatar && !m.avatar.includes('real_team_1')) list.push(m.avatar); });
+        return Array.from(new Set(list)).slice(0, 5);
+      }
+
+      function closeWxSheet() {
+        $('#wxSheetSlot').innerHTML = '';
+      }
+
+      function openWxAuthSheet(onSuccess) {
+        const presets = getPresetAvatars();
+        let selectedAvatar = presets[0] || '';
+        const siteName = state.data?.site?.siteName || '屿光影像';
+
+        $('#wxSheetSlot').innerHTML = `
+          <div class="wx-sheet-mask" id="wxSheetMask">
+            <div class="wx-sheet" onclick="event.stopPropagation()">
+              <div class="wx-sheet-head">
+                <div class="wx-sheet-logo">${esc(siteName[0] || '屿')}</div>
+                <div>
+                  <div style="font-size:14.5px;font-weight:600">${esc(siteName)} 申请获取以下信息</div>
+                  <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px">H5 浏览器模拟预览（真实微信头像/昵称/手机号一键获取请在小程序端体验）</div>
+                </div>
+              </div>
+
+              <div class="b-field">
+                <label>选择微信头像（选填）</label>
+                <div class="avatar-picker-row" id="sheetAvatarRow">
+                  ${presets.map((u, i) => `<button type="button" class="avatar-opt ${i === 0 ? 'active' : ''}" data-av="${esc(u)}"><img src="${esc(u)}" alt=""></button>`).join('')}
+                </div>
+              </div>
+              <div class="b-grid-2">
+                <div class="b-field"><label>微信昵称</label><input id="shNick" type="text" placeholder="如：林小满" value="林小满"></div>
+                <div class="b-field"><label>所在地区（选填）</label><input id="shCity" type="text" placeholder="如：上海市 静安区" value="上海市 静安区"></div>
+              </div>
+              <div class="b-field"><label>手机号（选填，用于自动填表）</label><input id="shPhone" type="tel" placeholder="如：13800138000"></div>
+
+              <button type="button" class="btn-wx-green" id="shAllowBtn">允许并登录</button>
+              <button type="button" class="btn-wx-muted" id="shSkipBtn">拒绝 / 暂不登录</button>
+            </div>
+          </div>
+        `;
+
+        $('#wxSheetMask').onclick = closeWxSheet;
+        $('#shSkipBtn').onclick = () => { closeWxSheet(); showToast('已取消登录，游客可正常浏览和预约'); };
+        $$('[data-av]', $('#sheetAvatarRow')).forEach((btn) => {
+          btn.onclick = () => {
+            selectedAvatar = btn.dataset.av;
+            $$('[data-av]', $('#sheetAvatarRow')).forEach((b) => b.classList.toggle('active', b === btn));
+          };
+        });
+
+        $('#shAllowBtn').onclick = async () => {
+          const nickname = $('#shNick').value.trim();
+          const phone = $('#shPhone').value.trim();
+          const city = $('#shCity').value.trim();
+          const hasProfile = Boolean(nickname || phone || city || selectedAvatar);
+          const payload = {
+            openId: getOrCreateH5OpenID(),
+            authStatus: hasProfile ? 'authorized' : 'minimal',
+            source: 'h5',
+          };
+          if (hasProfile) {
+            payload.nickname = nickname || '微信新人';
+            payload.avatar = selectedAvatar;
+            payload.phone = phone;
+            payload.city = city;
+          }
+          try {
+            const res = await fetch(apiUrl('/api/public/auth/wx-login'), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            const json = await res.json();
+            if (json.code !== 0) throw new Error(json.message || '登录失败');
+            saveCustomerSession(json.data.token, json.data.customer, json.data.bookings || []);
+            closeWxSheet();
+            showToast('登录成功');
+            if (onSuccess) onSuccess();
+          } catch (err) {
+            showToast(err.message);
+          }
+        };
+      }
+
+      function openEditProfileSheet(onSuccess) {
+        const cust = state.customer;
+        if (!cust) return;
+        const presets = getPresetAvatars();
+        let selectedAvatar = cust.avatar || presets[0] || '';
+
+        $('#wxSheetSlot').innerHTML = `
+          <div class="wx-sheet-mask" id="wxSheetMask">
+            <div class="wx-sheet" onclick="event.stopPropagation()">
+              <div class="wx-sheet-head">
+                <div class="wx-sheet-logo">✦</div>
+                <div>
+                  <div style="font-size:14.5px;font-weight:600">编辑个人资料</div>
+                  <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px">保存后将用于预约表单自动填充，并同步至客户档案</div>
+                </div>
+              </div>
+
+              <div class="b-field">
+                <label>头像（可选预设或上传本地图片）</label>
+                <div class="avatar-picker-row" id="editAvatarRow">
+                  ${presets.map((u) => `<button type="button" class="avatar-opt ${selectedAvatar === u ? 'active' : ''}" data-av="${esc(u)}"><img src="${esc(u)}" alt=""></button>`).join('')}
+                  <label class="prefill-btn" style="margin:0;cursor:pointer">
+                    上传头像
+                    <input id="editAvatarFile" type="file" accept="image/*" style="display:none">
+                  </label>
+                </div>
+              </div>
+              <div class="b-grid-2">
+                <div class="b-field"><label>微信昵称</label><input id="epNick" type="text" value="${esc(cust.authStatus === 'authorized' ? cust.nickname : '')}" placeholder="请输入昵称"></div>
+                <div class="b-field"><label>所在地区</label><input id="epCity" type="text" value="${esc(cust.city || '')}" placeholder="如：上海市 静安区"></div>
+              </div>
+              <div class="b-field"><label>手机号</label><input id="epPhone" type="tel" value="${esc(cust.phone || '')}" placeholder="用于自动填表"></div>
+
+              <button type="button" class="btn-solid-ink" style="width:100%;padding:11px" id="epSaveBtn">保存资料</button>
+              <button type="button" class="btn-wx-skip" id="epCancelBtn">取消</button>
+            </div>
+          </div>
+        `;
+
+        $('#wxSheetMask').onclick = closeWxSheet;
+        $('#epCancelBtn').onclick = closeWxSheet;
+        $$('[data-av]', $('#editAvatarRow')).forEach((btn) => {
+          btn.onclick = () => {
+            selectedAvatar = btn.dataset.av;
+            $$('[data-av]', $('#editAvatarRow')).forEach((b) => b.classList.toggle('active', b === btn));
+          };
+        });
+        $('#editAvatarFile').onchange = async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const fd = new FormData();
+          fd.append('file', file);
+          try {
+            const res = await fetch(apiUrl('/api/public/customer/avatar'), {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${state.customerToken}` },
+              body: fd,
+            });
+            const json = await res.json();
+            if (json.code !== 0) throw new Error(json.message || '上传失败');
+            selectedAvatar = json.data.publicUrl || json.data.url;
+            showToast('头像已上传');
+          } catch (err) {
+            showToast(err.message);
+          }
+        };
+        $('#epSaveBtn').onclick = async () => {
+          try {
+            const res = await fetch(apiUrl('/api/public/customer/me'), {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${state.customerToken}`,
+              },
+              body: JSON.stringify({
+                nickname: $('#epNick').value.trim(),
+                avatar: selectedAvatar,
+                phone: $('#epPhone').value.trim(),
+                city: $('#epCity').value.trim(),
+                authStatus: 'authorized',
+              }),
+            });
+            const json = await res.json();
+            if (json.code !== 0) throw new Error(json.message || '保存失败');
+            saveCustomerSession(state.customerToken, json.data, state.customerBookings);
+            closeWxSheet();
+            showToast('个人资料已更新');
+            if (onSuccess) onSuccess();
+          } catch (err) {
+            showToast(err.message);
+          }
+        };
+      }
+
+      // Lightbox
+      function openLightbox(imgs, idx) {
+        state.lbImages = imgs;
+        state.lbIdx = idx;
+        updateLightbox();
+        $('#lightbox').classList.remove('hidden');
+      }
+      function updateLightbox() {
+        const cur = state.lbImages[state.lbIdx];
+        if (!cur) return;
+        $('#lbImg').src = cur.url;
+        $('#lbCap').textContent = cur.desc || '';
+        $('#lbCounter').textContent = `${state.lbIdx + 1} / ${state.lbImages.length}`;
+      }
+
+      $('#backBtn').onclick = () => goTab(state.prevTab || 'home');
+      $('#syncBtn').onclick = () => loadData(true);
+      $$('.wx-tab').forEach((b) => { b.onclick = () => goTab(b.dataset.tab); });
+      $('#lbClose').onclick = () => $('#lightbox').classList.add('hidden');
+      $('#lbPrev').onclick = () => { state.lbIdx = (state.lbIdx - 1 + state.lbImages.length) % state.lbImages.length; updateLightbox(); };
+      $('#lbNext').onclick = () => { state.lbIdx = (state.lbIdx + 1) % state.lbImages.length; updateLightbox(); };
+
+      loadData(false);
+    })();
+  </script>
+</body>
+</html>

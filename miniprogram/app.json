@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/works/works",
+    "pages/packages/packages",
+    "pages/about/about",
+    "pages/mine/mine",
+    "pages/detail/detail",
+    "pages/package-detail/package-detail"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#faf8f5",
+    "navigationBarTitleText": "屿光影像",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#faf8f5"
+  },
+  "tabBar": {
+    "color": "#938b82",
+    "selectedColor": "#1f1d1b",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/works/works",
+        "text": "客片",
+        "iconPath": "images/tab/works.png",
+        "selectedIconPath": "images/tab/works-active.png"
+      },
+      {
+        "pagePath": "pages/packages/packages",
+        "text": "套系",
+        "iconPath": "images/tab/packages.png",
+        "selectedIconPath": "images/tab/packages-active.png"
+      },
+      {
+        "pagePath": "pages/about/about",
+        "text": "预约",
+        "iconPath": "images/tab/booking.png",
+        "selectedIconPath": "images/tab/booking-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab/mine.png",
+        "selectedIconPath": "images/tab/mine-active.png"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

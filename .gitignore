@@ -1,0 +1,5 @@
+# Local private / OS files
+.DS_Store
+Thumbs.db
+miniprogram/project.private.config.json
+*.log
