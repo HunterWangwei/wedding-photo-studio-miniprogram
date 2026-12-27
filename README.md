@@ -15,6 +15,58 @@
 
 ---
 
+## 📸 界面实景展示
+
+### 一、微信小程序 / H5 移动端（两者视觉与交互高度一致）
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/h5-home.jpg" alt="首页橱窗" /><br />
+      <sub><b>首页橱窗</b><br />轮播图 · 业务矩阵 · 精选客片</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/h5-works.jpg" alt="真实客片库" /><br />
+      <sub><b>真实客片库</b><br />一级分类 + 风格子分类联动</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/h5-packages.jpg" alt="透明套系报价" /><br />
+      <sub><b>透明套系报价</b><br />明码标价 · 交付清单 · 礼遇</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/h5-booking.jpg" alt="档期预约留资" /><br />
+      <sub><b>档期预约留资</b><br />支持员工推荐码自动归属</sub>
+    </td>
+  </tr>
+</table>
+
+### 二、配套独立商业版管理后台（支持在线只读体验）
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/admin-dashboard.jpg" alt="经营概览看板" /><br />
+      <sub><b>经营概览看板</b> · 客片访问趋势、热门作品排行与待办线索</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/admin-bookings.jpg" alt="预约线索 CRM" /><br />
+      <sub><b>预约线索 CRM</b> · 7 阶段跟进流转、员工分配与客资隔离</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/admin-works.jpg" alt="客片作品管理" /><br />
+      <sub><b>客片作品管理</b> · 场地、主拍摄影师、风格标签与套系关联</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/admin-users.jpg" alt="账号与权限矩阵" /><br />
+      <sub><b>账号与权限矩阵</b> · 6 岗位 12 项细粒度权限与专属推荐码</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 💬 商务定制 / 私有化部署咨询
 
 如果您是**婚庆/摄影工作室主理人**或**独立摄影师**，希望拥有属于自己品牌的独立小程序、H5 与完整管理后台，欢迎联系咨询：
@@ -100,6 +152,8 @@
 │
 ├── h5/                   # 独立 H5 移动端展示源码（开箱即用，与小程序视觉高度一致）
 │   └── index.html
+│
+├── docs/screenshots/     # 小程序/H5 与配套管理后台实景展示截图
 │
 └── README.md             # 项目说明与商业定制指南
 ```
